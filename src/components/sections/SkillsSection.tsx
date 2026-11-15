@@ -1,84 +1,109 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SKILLS_DATA } from '../../data/portfolioData';
-import { ArrowRight } from 'lucide-react';
-import { SpotlightCard } from '../ui/SpotlightCard';
+import { Code2, Layout, Server, Database, Cpu, CheckCircle2 } from 'lucide-react';
 
-const SkillsSection = () => {
+const customEase = [0.16, 1, 0.3, 1];
+
+const getCategoryIcon = (category: string) => {
+  switch (category.toLowerCase()) {
+    case 'programming languages':
+      return Code2;
+    case 'frontend engineering':
+      return Layout;
+    case 'backend & systems':
+      return Server;
+    default:
+      return Cpu;
+  }
+};
+
+const SkillsSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="skills" className="w-full py-24 px-6 max-w-6xl mx-auto">
+    <section id="skills" className="w-full py-28 px-6 md:px-12 max-w-[1360px] mx-auto border-t border-[var(--line)] relative z-10">
       
-      {/* Split Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
-        <motion.div 
-          initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="max-w-md"
-        >
-          <h3 className="text-[#ff5e00] font-bold text-sm tracking-wider uppercase mb-4">Services & Skills</h3>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
-            What I Can Help <br/> You With
-          </h2>
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, x: shouldReduceMotion ? 0 : 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="max-w-sm flex flex-col items-start md:items-end text-left md:text-right"
-        >
-          <p className="text-zinc-400 text-lg mb-6 leading-relaxed">
-            From modern frontends to robust AI integrations, I offer tailored development to help your project grow with clarity and impact.
-          </p>
-          <div className="flex items-center gap-4">
-            <span className="text-zinc-500 text-sm">Let's Build Something<br/>Meaningful Together</span>
-            <a href="#contact" className="btn-brand px-5 py-2 text-sm group">
-              Get in touch
-              <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
-            </a>
+      {/* Section Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-20 gap-4">
+        <div>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-[var(--mint)] tracking-widest uppercase">03 / TECHNICAL SPECIFICATION</span>
           </div>
-        </motion.div>
+          <h2 className="text-3xl md:text-5xl font-serif font-normal text-[var(--paper)] tracking-tight">
+            The Technology <span className="italic text-[var(--paper-muted)] font-serif">Matrix</span>
+          </h2>
+        </div>
+        <p className="font-mono text-xs text-[var(--paper-faint)] tracking-widest uppercase">
+          DISCIPLINES // STACKS
+        </p>
       </div>
 
-      {/* Services Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {SKILLS_DATA.map((skillGroup, index) => (
-          <motion.div
-            key={skillGroup.category}
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="h-full"
-          >
-            <SpotlightCard className="service-card flex flex-col h-full">
-              <div className="relative z-10">
-                <div className="text-[#ff5e00] text-sm font-semibold mb-6">
-                  {skillGroup.category}
+      {/* Grid of Skill Categories */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {SKILLS_DATA.map((cat, idx) => {
+          const Icon = getCategoryIcon(cat.category);
+          
+          return (
+            <motion.div
+              key={cat.category}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.8, delay: idx * 0.1, ease: customEase }}
+              className="craft-card rounded-2xl p-7 flex flex-col justify-between"
+            >
+              <div>
+                {/* Header */}
+                <div className="flex items-center justify-between pb-4 border-b border-[var(--line)] mb-6">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#191916] flex items-center justify-center border border-[var(--line)] text-[var(--mint)]">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <h3 className="font-sans font-medium text-base text-[var(--paper)]">
+                      {cat.category}
+                    </h3>
+                  </div>
+                  <span className="font-mono text-xs text-[var(--paper-faint)]">
+                    0{idx + 1}
+                  </span>
                 </div>
-                <h3 className="text-xl font-bold text-white mb-6">
-                  {skillGroup.category.split(' ')[0]} <br/> 
-                  {skillGroup.category.split(' ').slice(1).join(' ')}
-                </h3>
-                
-                <ul className="space-y-3 mt-auto">
-                  {skillGroup.skills.map(skill => (
-                    <li key={skill.name} className="text-zinc-400 text-sm flex items-start">
-                      <span className="text-[#ff5e00] mr-2">•</span>
-                      {skill.name}
-                    </li>
+
+                {/* Skill List */}
+                <div className="space-y-4">
+                  {cat.skills.map((skill) => (
+                    <div key={skill.name} className="group/item">
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="font-sans font-medium text-sm text-[var(--paper)] flex items-center gap-2">
+                          {skill.highlight && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--mint)]" />
+                          )}
+                          {skill.name}
+                        </span>
+                        {skill.highlight && (
+                          <span className="font-mono text-[10px] text-[var(--mint)] bg-[var(--mint)]/10 px-2 py-0.5 rounded border border-[var(--mint)]/20">
+                            Core
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-[var(--paper-muted)] font-sans leading-relaxed">
+                        {skill.description}
+                      </p>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
-            </SpotlightCard>
-          </motion.div>
-        ))}
+
+              {/* Bottom Decorative Line */}
+              <div className="mt-8 pt-4 border-t border-[var(--line)] flex items-center justify-between text-[11px] font-mono text-[var(--paper-faint)]">
+                <span>VERIFIED SKILLSET</span>
+                <span>IIUC CSE</span>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
+
     </section>
   );
 };

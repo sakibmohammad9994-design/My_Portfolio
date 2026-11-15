@@ -1,79 +1,107 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUp, Heart, Terminal } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 const customEase = [0.16, 1, 0.3, 1];
 
-const Footer = () => {
+const Footer: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
+  const [time, setTime] = useState('');
 
-  // The letters for the monumental text
+  useEffect(() => {
+    const updateTime = () => {
+      try {
+        const now = new Date();
+        const options: Intl.DateTimeFormatOptions = {
+          timeZone: 'Asia/Dhaka',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        };
+        setTime(new Intl.DateTimeFormat('en-US', options).format(now));
+      } catch (e) {
+        setTime('--:--:--');
+      }
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const letters = "SAKIB.".split("");
 
   return (
-    <footer className="w-full relative overflow-hidden bg-[#0a0a0a] pt-32 pb-8 mt-12 border-t border-white/5">
-      <div className="max-w-[1400px] mx-auto px-6 relative z-10 flex flex-col items-center">
+    <footer className="w-full relative overflow-hidden bg-[#070706] pt-28 pb-12 mt-20 border-t border-[var(--line)]">
+      
+      {/* Background Soft Glow */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[var(--mint)]/5 blur-[180px] rounded-full pointer-events-none" />
+
+      <div className="max-w-[1360px] mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center">
         
-        {/* Availability Pill - Pop & Scale Animation */}
+        {/* Availability Badge */}
         <motion.div 
-          initial={{ opacity: 0, y: 30, scale: 0.9 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, margin: "-50px" }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.8, ease: customEase }}
-          className="flex items-center gap-3 border border-white/10 bg-white/5 backdrop-blur-md rounded-full px-5 py-2.5 mb-16"
+          className="flex items-center gap-2.5 border border-[var(--line)] bg-[#111110] rounded-full px-4 py-2 mb-16 text-xs font-mono text-[var(--paper-muted)]"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-green-500 animate-[pulse_2s_ease-in-out_infinite]" />
-          <span className="text-zinc-300 text-sm font-medium tracking-wide">Available for Q4 2026 Roles</span>
+          <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse" />
+          <span>AVAILABLE FOR 2026 SOFTWARE ENGINEERING ROLES</span>
         </motion.div>
 
-        {/* Monumental Sign-off Text - Staggered Slide Up Animation */}
-        <div className="flex overflow-hidden mb-12">
+        {/* Monumental Sign-off Text */}
+        <div className="flex overflow-hidden mb-16 select-none">
           {letters.map((letter, index) => (
             <motion.span
               key={index}
-              initial={{ y: "100%", opacity: 0, rotate: 10 }}
-              whileInView={{ y: 0, opacity: 1, rotate: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
+              initial={{ y: "100%", opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true }}
               transition={{ 
-                duration: 1.2, 
-                delay: index * 0.08, 
+                duration: 1.1, 
+                delay: index * 0.07, 
                 ease: customEase 
               }}
-              className="text-[clamp(5rem,18vw,14rem)] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white/10 to-transparent select-none leading-[0.85] origin-bottom-left"
+              className={`text-[clamp(4.5rem,16vw,12rem)] font-serif font-normal tracking-[-0.04em] leading-[0.8] ${
+                letter === '.' ? 'text-[var(--mint)]' : 'text-transparent bg-clip-text bg-gradient-to-b from-[var(--paper)] via-[var(--paper-muted)]/40 to-transparent'
+              }`}
             >
               {letter}
             </motion.span>
           ))}
         </div>
 
-        {/* Bottom Bar - Fade In Animation */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.6, ease: customEase }}
-          className="w-full flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t border-white/10"
-        >
-          <div className="text-zinc-500 text-sm font-medium">
-            © {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved.
-          </div>
+        {/* Bottom Bar */}
+        <div className="w-full pt-8 border-t border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono text-[var(--paper-muted)]">
           
-          <div className="flex gap-8 text-sm font-medium">
-            <a href="#hero" className="text-zinc-500 hover:text-[#ff5e00] transition-colors">Back to top</a>
-            <a href={(PERSONAL_INFO.socials.find(s => s.name === 'GitHub')?.url || '')} target="_blank" rel="noreferrer" className="text-zinc-500 hover:text-white transition-colors">GitHub</a>
-            <a href={(PERSONAL_INFO.socials.find(s => s.name.includes('LinkedIn'))?.url || '')} target="_blank" rel="noreferrer" className="text-zinc-500 hover:text-white transition-colors">LinkedIn</a>
+          <div className="flex items-center gap-3">
+            <span>CHITTAGONG, BANGLADESH</span>
+            <span>·</span>
+            <span className="tabular-nums text-[var(--paper)]">{time || 'UTC+6'}</span>
           </div>
-        </motion.div>
+
+          <p className="text-center sm:text-left text-[var(--paper-faint)]">
+            Built with React 19, TypeScript &amp; Architectural Craft. © {new Date().getFullYear()}
+          </p>
+
+          <button
+            onClick={scrollToTop}
+            className="flex items-center gap-2 text-[var(--paper-muted)] hover:text-[var(--paper)] transition-colors p-2 rounded-full hover:bg-[#141412] cursor-pointer"
+            aria-label="Scroll to top"
+          >
+            <span>BACK TO TOP</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
       </div>
-      
-      {/* Background Glow */}
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.8 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 2, ease: customEase }}
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-[400px] bg-[#ff5e00]/10 blur-[120px] rounded-[100%] pointer-events-none -z-10"
-      ></motion.div>
     </footer>
   );
 };

@@ -1,138 +1,128 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { PERSONAL_INFO } from '../../data/portfolioData';
-import { ArrowRight } from 'lucide-react';
+import { BIOGRAPHY, CURRENT_STATUS, PERSONAL_INFO } from '../../data/portfolioData';
+import { ArrowUpRight, GraduationCap, MapPin, Terminal, Compass } from 'lucide-react';
 
 const customEase = [0.16, 1, 0.3, 1];
 
-const AboutSection = () => {
+const AboutSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
 
+  const dossierItems = [
+    {
+      label: 'Institution',
+      value: 'International Islamic University Chittagong (IIUC)',
+      meta: 'B.Sc. in Computer Science & Engineering (8th Semester Finalist)',
+      icon: GraduationCap
+    },
+    {
+      label: 'Current Academic Focus',
+      value: 'Distributed Systems, Full-Stack Architecture & RAG Pipelines',
+      meta: 'Cumulative CGPA above 3.00 with distinction track',
+      icon: Terminal
+    },
+    {
+      label: 'Geographic Base',
+      value: 'Chittagong, Bangladesh (UTC+6)',
+      meta: 'Open for remote global positions and on-site engineering roles',
+      icon: MapPin
+    },
+    {
+      label: 'Working Philosophy',
+      value: 'Building ideas into reality, one reliable line of code at a time',
+      meta: 'Pragmatism over hype, architectural discipline over quick hacks',
+      icon: Compass
+    }
+  ];
+
   return (
-    <section id="about" className="w-full py-32 px-6 max-w-6xl mx-auto">
+    <section id="about" className="w-full py-28 px-6 md:px-12 max-w-[1360px] mx-auto border-t border-[var(--line)] relative z-10">
       
-      {/* Split Header layout */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
-        <div className="max-w-md">
-          <div className="overflow-hidden mb-4">
-            <motion.h3 
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: customEase }}
-              className="text-[#ff5e00] font-bold text-sm tracking-wider uppercase"
-            >
-              Behind the Code
-            </motion.h3>
+      {/* Section Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-4">
+        <div>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-[var(--mint)] tracking-widest uppercase">01 / IDENTITY & MANIFESTO</span>
           </div>
-          
-          <h2 className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold tracking-tight text-white leading-[1.05]">
-            <div className="overflow-hidden">
-              <motion.div 
-                initial={{ y: "100%" }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1, ease: customEase }}
-              >
-                Shaping
-              </motion.div>
-            </div>
-            <div className="overflow-hidden">
-              <motion.div 
-                initial={{ y: "100%" }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1, delay: 0.1, ease: customEase }}
-              >
-                Experiences That
-              </motion.div>
-            </div>
-            <div className="overflow-hidden text-zinc-500">
-              <motion.div 
-                initial={{ y: "100%" }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1, delay: 0.2, ease: customEase }}
-              >
-                Make Life Simpler
-              </motion.div>
-            </div>
+          <h2 className="text-3xl md:text-5xl font-serif font-normal text-[var(--paper)] tracking-tight">
+            The Dossier <span className="italic text-[var(--paper-muted)] font-serif">&amp; Roots</span>
           </h2>
         </div>
-
-        <motion.div 
-          initial={{ opacity: 0, x: shouldReduceMotion ? 0 : 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1, delay: 0.3, ease: customEase }}
-          className="max-w-md flex flex-col items-start md:items-end text-left md:text-right"
-        >
-          <p className="text-zinc-400 text-lg mb-6 leading-relaxed">
-            I'm a full-stack developer focused on building clean, intuitive interfaces and robust backends that solve real-world problems.
-          </p>
-          <div className="flex items-center gap-4">
-            <span className="text-zinc-500 text-sm">Let's Build Something<br/>Meaningful Together</span>
-            <a href="#contact" className="btn-brand px-5 py-2 text-sm group">
-              Get in touch
-              <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
-            </a>
-          </div>
-        </motion.div>
+        <p className="font-mono text-xs text-[var(--paper-faint)] tracking-widest uppercase">
+          CHITTAGONG // EST. 2026
+        </p>
       </div>
 
-      {/* Grid of Images / Bio info */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {/* Main Grid: Manifesto on Left, Dossier Cards on Right */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         
-        {/* Main Photo (Floating with Soft Edges instead of a box) */}
-        <motion.div 
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 40, filter: "blur(10px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, delay: 0.2, ease: customEase }}
-          className="md:col-span-1 aspect-[3/4] relative group flex items-center justify-center"
-        >
-          <img 
-            src={`${import.meta.env.BASE_URL}sakib-outdoors-1.png`} 
-            alt="Sakib outdoors" 
-            className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-            style={{
-              /* Applies the exact same composite linear mask trick as the hero section to remove the box edges */
-              maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
-              WebkitMaskComposite: 'source-in',
-              maskComposite: 'intersect'
-            }}
-          />
-        </motion.div>
+        {/* Left Column: Big Editorial Statement + Narrative */}
+        <div className="lg:col-span-6 flex flex-col gap-8">
+          <blockquote className="font-serif text-2xl sm:text-3xl md:text-4xl text-[var(--paper)] leading-[1.25] tracking-tight border-l-2 border-[var(--mint)] pl-6 py-1">
+            "I bridge theoretical computer science with pragmatic product engineering — building dependable software that survives the real world."
+          </blockquote>
 
-        {/* Bio Text Card */}
-        <motion.div 
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, delay: 0.4, ease: customEase }}
-          className="md:col-span-2 glass-card p-10 flex flex-col justify-center"
-        >
-          <h3 className="text-2xl font-bold text-white mb-6">My Story</h3>
-          <p className="text-zinc-400 text-lg leading-relaxed mb-8">
-            {PERSONAL_INFO.shortBio}
-          </p>
-          
-          <div className="grid grid-cols-2 gap-6 pt-8 border-t border-white/5">
+          <div className="space-y-4 text-[var(--paper-muted)] font-sans text-base sm:text-lg leading-relaxed">
+            <p>
+              As a final-semester CSE undergraduate at International Islamic University Chittagong, my journey began with foundational systems in C and C++, understanding memory registers and algorithmic complexity from the ground up.
+            </p>
+            <p>
+              Today, I channel that technical discipline into modern full-stack web architectures, building scalable React 19 frontends, resilient Node/Express backends, and AI pipelines powered by vector embeddings (pgvector) and large language models.
+            </p>
+          </div>
+
+          {/* Quick Metrics Strip */}
+          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[var(--line)]">
             <div>
-              <div className="text-[#ff5e00] font-bold text-lg mb-1">Education</div>
-              <div className="text-white">{PERSONAL_INFO.program}</div>
-              <div className="text-zinc-500 text-sm">{PERSONAL_INFO.university}</div>
+              <p className="font-serif text-3xl sm:text-4xl text-[var(--paper)] tabular-nums">8th</p>
+              <p className="font-mono text-xs text-[var(--paper-faint)] uppercase tracking-wider mt-1">Final Semester</p>
             </div>
             <div>
-              <div className="text-[#ff5e00] font-bold text-lg mb-1">Status</div>
-              <div className="text-white">{PERSONAL_INFO.semester}</div>
-              <div className="text-zinc-500 text-sm">CGPA: {PERSONAL_INFO.cgpa}</div>
+              <p className="font-serif text-3xl sm:text-4xl text-[var(--mint)] tabular-nums">&gt; 3.00</p>
+              <p className="font-mono text-xs text-[var(--paper-faint)] uppercase tracking-wider mt-1">Sustained CGPA</p>
+            </div>
+            <div>
+              <p className="font-serif text-3xl sm:text-4xl text-[var(--paper)] tabular-nums">100%</p>
+              <p className="font-mono text-xs text-[var(--paper-faint)] uppercase tracking-wider mt-1">Production Drive</p>
             </div>
           </div>
-        </motion.div>
+        </div>
+
+        {/* Right Column: Tabular Dossier Cards */}
+        <div className="lg:col-span-6 flex flex-col gap-4">
+          {dossierItems.map((item, idx) => {
+            const IconComponent = item.icon;
+            return (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.8, delay: idx * 0.1, ease: customEase }}
+                className="craft-card rounded-2xl p-6 flex flex-col gap-2"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5 text-xs font-mono text-[var(--paper-muted)] uppercase tracking-wider">
+                    <IconComponent className="w-3.5 h-3.5 text-[var(--mint)]" />
+                    <span>{item.label}</span>
+                  </div>
+                  <span className="font-mono text-[10px] text-[var(--paper-faint)]">0{idx + 1}</span>
+                </div>
+                
+                <h3 className="text-base sm:text-lg font-sans font-medium text-[var(--paper)] mt-1">
+                  {item.value}
+                </h3>
+                
+                <p className="text-xs sm:text-sm text-[var(--paper-muted)] font-sans">
+                  {item.meta}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
 
       </div>
+
     </section>
   );
 };
