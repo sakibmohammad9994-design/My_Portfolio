@@ -1,106 +1,83 @@
-import React, { useState, useEffect } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUp, Heart, Terminal } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUp } from 'lucide-react';
+import { audioEngine } from '../utils/audioEngine';
 
-const customEase = [0.16, 1, 0.3, 1];
+const atelierEase = [0.16, 1, 0.3, 1] as const;
 
 const Footer: React.FC = () => {
-  const shouldReduceMotion = useReducedMotion();
-  const [time, setTime] = useState('');
-
-  useEffect(() => {
-    const updateTime = () => {
-      try {
-        const now = new Date();
-        const options: Intl.DateTimeFormatOptions = {
-          timeZone: 'Asia/Dhaka',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true
-        };
-        setTime(new Intl.DateTimeFormat('en-US', options).format(now));
-      } catch (e) {
-        setTime('--:--:--');
-      }
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
+  const letters = 'SAKIB.'.split('');
 
   const scrollToTop = () => {
+    audioEngine.playClick();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const letters = "SAKIB.".split("");
-
   return (
-    <footer className="w-full relative overflow-hidden bg-[#070706] pt-28 pb-12 mt-20 border-t border-[var(--line)]">
-      
-      {/* Background Soft Glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[var(--mint)]/5 blur-[180px] rounded-full pointer-events-none" />
+    <footer className="w-full relative overflow-hidden bg-[#050506] pt-28 pb-28 sm:pb-24 border-t border-[#f4f0e8]/[0.08] z-10">
+      {/* Subtle Golden Ambient Dome */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[780px] h-[340px] bg-[#d8b982]/[0.08] blur-[160px] rounded-full pointer-events-none" />
 
-      <div className="max-w-[1360px] mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center">
-        
-        {/* Availability Badge */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 relative z-10 flex flex-col items-center">
+        {/* Status Plaque */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: customEase }}
-          className="flex items-center gap-2.5 border border-[var(--line)] bg-[#111110] rounded-full px-4 py-2 mb-16 text-xs font-mono text-[var(--paper-muted)]"
+          transition={{ duration: 0.8, ease: atelierEase }}
+          className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0e0e12] border border-[#d8b982]/25 text-[11px] font-mono tracking-[0.2em] uppercase text-[#f2dab0] mb-12"
         >
-          <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse" />
-          <span>AVAILABLE FOR 2026 SOFTWARE ENGINEERING ROLES</span>
+          <span className="w-2 h-2 rounded-full bg-[#6de4d4] animate-pulse" />
+          <span>OPEN FOR 2026 FULL-STACK &amp; APPLIED AI ROLES</span>
         </motion.div>
 
-        {/* Monumental Sign-off Text */}
-        <div className="flex overflow-hidden mb-16 select-none">
-          {letters.map((letter, index) => (
+        {/* Monumental Kinetic Sign-off Wordmark */}
+        <div className="flex items-baseline justify-center overflow-hidden mb-14 select-none">
+          {letters.map((char, idx) => (
             <motion.span
-              key={index}
-              initial={{ y: "100%", opacity: 0 }}
+              key={idx}
+              initial={{ y: '100%', opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
+              whileHover={{ y: -12, color: '#f2dab0' }}
               viewport={{ once: true }}
-              transition={{ 
-                duration: 1.1, 
-                delay: index * 0.07, 
-                ease: customEase 
+              transition={{
+                duration: 1.0,
+                delay: idx * 0.06,
+                ease: atelierEase,
               }}
-              className={`text-[clamp(4.5rem,16vw,12rem)] font-serif font-normal tracking-[-0.04em] leading-[0.8] ${
-                letter === '.' ? 'text-[var(--mint)]' : 'text-transparent bg-clip-text bg-gradient-to-b from-[var(--paper)] via-[var(--paper-muted)]/40 to-transparent'
+              className={`inline-block font-serif text-[clamp(5.2rem,19vw,15.5rem)] leading-[0.78] tracking-[-0.045em] cursor-default ${
+                char === '.'
+                  ? 'italic text-[#d8b982]'
+                  : 'text-transparent bg-clip-text bg-gradient-to-b from-[#f4f0e8] via-[#d8b982]/55 to-[#f4f0e8]/5'
               }`}
             >
-              {letter}
+              {char}
             </motion.span>
           ))}
         </div>
 
-        {/* Bottom Bar */}
-        <div className="w-full pt-8 border-t border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono text-[var(--paper-muted)]">
-          
+        {/* Bottom Architectural Footer Bar */}
+        <div className="w-full pt-8 border-t border-[#f4f0e8]/[0.08] flex flex-col sm:flex-row items-center justify-between gap-5 text-[11px] font-mono tracking-[0.14em] uppercase text-[#9c978d]">
           <div className="flex items-center gap-3">
-            <span>CHITTAGONG, BANGLADESH</span>
-            <span>·</span>
-            <span className="tabular-nums text-[var(--paper)]">{time || 'UTC+6'}</span>
+            <span className="text-[#f4f0e8]">ABDULLAH AL SAKIB</span>
+            <span className="text-[#d8b982]">✦</span>
+            <span>CHITTAGONG, BD</span>
           </div>
 
-          <p className="text-center sm:text-left text-[var(--paper-faint)]">
-            Built with React 19, TypeScript &amp; Architectural Craft. © {new Date().getFullYear()}
+          <p className="text-[#615d56] text-center">
+            HANDCRAFTED WITH THREE.JS GLSL · REACT 19 · © {new Date().getFullYear()}
           </p>
 
           <button
+            type="button"
             onClick={scrollToTop}
-            className="flex items-center gap-2 text-[var(--paper-muted)] hover:text-[var(--paper)] transition-colors p-2 rounded-full hover:bg-[#141412] cursor-pointer"
-            aria-label="Scroll to top"
+            data-cursor="TOP ↑"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0e0e12] border border-[#f4f0e8]/10 hover:border-[#d8b982]/45 text-[#f4f0e8] hover:text-[#f2dab0] transition-all"
           >
             <span>BACK TO TOP</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>
-
       </div>
     </footer>
   );

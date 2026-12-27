@@ -2,57 +2,92 @@
 
 @theme {
   --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-serif: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Syne', 'Instrument Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --color-ink: #0a0a09;
-  --color-ink-2: #121210;
-  --color-ink-3: #1a1a17;
-  --color-paper: #f2efe7;
-  --color-paper-muted: #a39e95;
-  --color-mint: #7fe3d4;
-  --color-amber: #e69d45;
+  --color-obsidian: #060607;
+  --color-surface: #0d0d10;
+  --color-surface-elevated: #141419;
+  --color-ivory: #f4f0e8;
+  --color-ivory-muted: #9e9990;
+  --color-gold: #d8b982;
+  --color-gold-bright: #f2dab0;
+  --color-cyan-signal: #6de4d4;
 }
 
 :root {
-  --ink: #0a0a09;
-  --ink-2: #121210;
-  --ink-3: #1a1a17;
-  --paper: #f2efe7;
-  --paper-2: #ded9cf;
-  --paper-muted: #a39e95;
-  --paper-faint: #6c6861;
-  --line: rgba(242, 239, 231, 0.08);
-  --line-strong: rgba(242, 239, 231, 0.2);
-  --mint: #7fe3d4;
-  --amber: #e69d45;
+  --obsidian: #060607;
+  --obsidian-2: #0c0c0f;
+  --obsidian-3: #131318;
+  --ivory: #f4f0e8;
+  --ivory-2: #ded8cc;
+  --ivory-muted: #9c978d;
+  --ivory-faint: #615d56;
+  --gold: #d8b982;
+  --gold-bright: #f2dab0;
+  --gold-dim: rgba(216, 185, 130, 0.16);
+  --cyan-signal: #6de4d4;
+  --line: rgba(244, 240, 232, 0.08);
+  --line-strong: rgba(244, 240, 232, 0.2);
+  --line-gold: rgba(216, 185, 130, 0.32);
+  --ease-atelier: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @layer base {
+  html {
+    background-color: var(--obsidian);
+    color: var(--ivory);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
   body {
-    background-color: var(--ink);
-    color: var(--paper);
+    background-color: var(--obsidian);
+    color: var(--ivory);
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
-  
-  /* Subtle Tactile Film Grain Overlay */
+
+  /* Subtle cinematic analog film grain */
   body::after {
     content: "";
     position: fixed;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+    opacity: 0.028;
     mix-blend-mode: overlay;
     pointer-events: none;
-    z-index: 9999;
+    z-index: 9990;
+  }
+
+  /* Architectural vignette framing */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(216, 185, 130, 0.045) 0%, transparent 55%),
+                radial-gradient(circle at 50% 100%, rgba(109, 228, 212, 0.03) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--obsidian);
   }
 }
 
 .font-serif {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-display {
+  font-family: 'Syne', 'Instrument Sans', sans-serif;
 }
 
 .font-sans {
@@ -64,82 +99,158 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Hairline borders */
-.border-line {
-  border-color: var(--line);
-}
-
-.border-line-strong {
-  border-color: var(--line-strong);
-}
-
-/* Craft card */
-.craft-card {
-  background: var(--ink-2);
+/* Luxury Atelier Glass Panel with Gold Shimmer Border */
+.atelier-panel {
+  background: linear-gradient(155deg, rgba(16, 16, 21, 0.90) 0%, rgba(9, 9, 12, 0.95) 100%);
   border: 1px solid var(--line);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transition: border-color 0.45s var(--ease-atelier), transform 0.45s var(--ease-atelier), box-shadow 0.45s var(--ease-atelier);
 }
 
-.craft-card:hover {
-  border-color: var(--line-strong);
-  background: var(--ink-3);
+/* Hide scrollbars cleanly for horizontal pill rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-/* Buttons */
-.btn-editorial-solid {
+.atelier-panel:hover {
+  border-color: var(--line-gold);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75), 0 0 30px -12px rgba(216, 185, 130, 0.14);
+}
+
+/* Editorial Buttons */
+.btn-gold-solid {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.75rem;
+  gap: 0.625rem;
+  padding: 0.85rem 1.85rem;
   border-radius: 9999px;
-  background-color: var(--paper);
-  color: var(--ink);
+  background: linear-gradient(135deg, #f4f0e8 0%, #e5cfa8 100%);
+  color: #060607;
   font-family: 'Instrument Sans', sans-serif;
   font-weight: 600;
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   letter-spacing: -0.01em;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-atelier), box-shadow 0.35s var(--ease-atelier);
 }
 
-.btn-editorial-solid:hover {
-  background-color: var(--paper-2);
+.btn-gold-solid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.6) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.75s var(--ease-atelier);
+}
+
+.btn-gold-solid:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(242, 239, 231, 0.15);
+  box-shadow: 0 14px 35px -10px rgba(216, 185, 130, 0.42);
 }
 
-.btn-editorial-ghost {
+.btn-gold-solid:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-atelier-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.5rem;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
   border-radius: 9999px;
-  background: rgba(242, 239, 231, 0.03);
-  color: var(--paper);
-  border: 1px solid var(--line);
+  background: rgba(244, 240, 232, 0.035);
+  color: var(--ivory);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(12px);
   font-family: 'Instrument Sans', sans-serif;
   font-weight: 500;
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   letter-spacing: -0.01em;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.35s var(--ease-atelier);
 }
 
-.btn-editorial-ghost:hover {
-  background: rgba(242, 239, 231, 0.08);
-  border-color: var(--line-strong);
+.btn-atelier-ghost:hover {
+  background: rgba(216, 185, 130, 0.1);
+  border-color: var(--line-gold);
+  color: var(--gold-bright);
   transform: translateY(-2px);
 }
 
-/* Custom Scrollbar */
+/* Marquee Keyframes */
+@keyframes marquee-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Subtle breathing shimmer for AI Orb */
+@keyframes orbital-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-orbital-slow {
+  animation: orbital-spin 16s linear infinite;
+}
+
+.animate-orbital-reverse {
+  animation: orbital-spin 11s linear infinite reverse;
+}
+
+/* Hide default cursor only when custom cursor is active on desktop */
+@media (pointer: fine) and (hover: hover) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+/* Architectural Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--ink); 
+  background: #060607;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232320; 
-  border-radius: 9999px;
+  background: rgba(216, 185, 130, 0.25);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b3b36; 
+  background: rgba(216, 185, 130, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-orbital-slow,
+  .animate-orbital-reverse {
+    animation: none !important;
+  }
 }
