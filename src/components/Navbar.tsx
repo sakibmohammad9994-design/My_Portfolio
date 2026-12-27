@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Command, Volume2, VolumeX, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Command, Volume2, VolumeX, Sparkles, Menu, X } from 'lucide-react';
 import { audioEngine } from '../utils/audioEngine';
 
 interface NavbarProps {
@@ -10,13 +10,12 @@ interface NavbarProps {
   onToggleAudio: () => void;
 }
 
-const dockSections = [
-  { id: 'hero', label: 'Index', shortLabel: 'Home', num: '00' },
-  { id: 'about', label: 'Dossier', shortLabel: 'About', num: '01' },
-  { id: 'projects', label: 'Exhibition', shortLabel: 'Work', num: '02' },
-  { id: 'research', label: 'Lab & Stack', shortLabel: 'Lab', num: '03' },
-  { id: 'ledger', label: 'Credentials', shortLabel: 'Bio', num: '04' },
-  { id: 'contact', label: 'Dispatch', shortLabel: 'Talk', num: '05' },
+const navLinks = [
+  { id: 'hero', label: 'Story' },
+  { id: 'projects', label: 'Work' },
+  { id: 'research', label: 'AI & Stack' },
+  { id: 'ledger', label: 'Credentials' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 const Navbar: React.FC<NavbarProps> = ({
@@ -26,190 +25,188 @@ const Navbar: React.FC<NavbarProps> = ({
   onToggleAudio,
 }) => {
   const [timeString, setTimeString] = useState('');
-  const [scrollPct, setScrollPct] = useState(0);
-  const [activeSection, setActiveSection] = useState('hero');
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const updateTime = () => {
       try {
-        const now = new Date();
         setTimeString(
           new Intl.DateTimeFormat('en-US', {
             timeZone: 'Asia/Dhaka',
             hour: '2-digit',
             minute: '2-digit',
-            second: '2-digit',
-            hour12: false,
-          }).format(now)
+            hour12: true,
+          }).format(new Date())
         );
       } catch {
         setTimeString('UTC+6');
       }
     };
     updateTime();
-    const timer = setInterval(updateTime, 1000);
+    const timer = setInterval(updateTime, 15000);
     return () => clearInterval(timer);
   }, []);
 
   useEffect(() => {
     const onScroll = () => {
-      const scrollTop = window.scrollY;
-      setScrolled(scrollTop > 40);
-      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setScrollPct(Math.min(100, Math.round((scrollTop / docHeight) * 100)));
-
-      // Active section spy
+      setScrolled(window.scrollY > 60);
       let current = 'hero';
-      for (const sec of dockSections) {
-        const el = document.getElementById(sec.id);
+      for (const link of navLinks) {
+        const el = document.getElementById(link.id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= window.innerHeight * 0.42) {
-            current = sec.id;
+          if (rect.top <= window.innerHeight * 0.4) {
+            current = link.id;
           }
         }
       }
       setActiveSection(current);
     };
-
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <>
-      {/* Top Editorial Masthead */}
-      <motion.header
-        initial={{ y: -40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+    <motion.header
+      initial={{ y: -32, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 pt-4"
+    >
+      <div
+        className={`mx-auto max-w-[1380px] flex items-center justify-between gap-4 rounded-full px-4 sm:px-6 py-2.5 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#060607]/75 backdrop-blur-xl border-b border-[#f4f0e8]/[0.07] py-3'
-            : 'bg-transparent py-5'
+            ? 'bg-[#09090d]/80 backdrop-blur-2xl border border-white/12 shadow-[0_16px_50px_rgba(0,0,0,0.65)]'
+            : 'bg-[#09090d]/35 backdrop-blur-md border border-white/[0.07]'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 md:px-10 flex items-center justify-between gap-4">
-          {/* Brand Monogram */}
-          <a
-            href="#hero"
-            onClick={() => audioEngine.playClick()}
-            data-cursor="HOME"
-            className="flex items-center gap-3 group"
-          >
-            <div className="w-8 h-8 rounded-full border border-[#d8b982]/40 bg-[#0d0d10] flex items-center justify-center group-hover:border-[#d8b982] transition-colors">
-              <span className="font-serif italic text-base text-[#f4f0e8] leading-none">S</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-lg leading-none text-[#f4f0e8] tracking-tight">
-                Abdullah Al Sakib<span className="text-[#d8b982] italic">.</span>
-              </span>
-              <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#9c978d] mt-0.5 hidden sm:block">
-                ATELIER // FULL-STACK &amp; AI
-              </span>
-            </div>
-          </a>
+        {/* Brand */}
+        <a
+          href="#hero"
+          onClick={() => audioEngine.playClick()}
+          className="flex items-center gap-2.5 group"
+        >
+          <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#38bdf8]/20 to-[#ff5a1f]/25 border border-white/15 flex items-center justify-center font-display font-extrabold text-sm text-white group-hover:border-[#ff5a1f]/60 transition-colors">
+            S
+          </span>
+          <span className="font-display font-bold text-base tracking-[-0.03em] text-white">
+            Sakib<span className="text-[#ff5a1f]">.</span>
+          </span>
+        </a>
 
-          {/* Center Live Telemetry Strip */}
-          <div className="hidden xl:flex items-center gap-5 px-4 py-1.5 rounded-full bg-[#0d0d10]/70 border border-[#f4f0e8]/[0.07] backdrop-blur-md text-[11px] font-mono text-[#9c978d]">
-            <span className="flex items-center gap-2 text-[#f4f0e8]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#6de4d4] animate-pulse" />
-              OPEN FOR 2026 ROLES
-            </span>
-            <span className="text-[#f4f0e8]/15">|</span>
-            <span>CTG · {timeString || '00:00:00'} UTC+6</span>
-            <span className="text-[#f4f0e8]/15">|</span>
-            <span className="text-[#d8b982] w-[52px] text-right">
-              IDX {String(scrollPct).padStart(2, '0')}%
-            </span>
-          </div>
-
-          {/* Right Controls: Audio Toggle, Ask AI, Command Palette */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            <button
-              type="button"
-              onClick={onToggleAudio}
-              data-cursor={audioEnabled ? 'MUTE' : 'SOUND'}
-              aria-label={audioEnabled ? 'Mute tactile audio' : 'Enable tactile audio'}
-              className={`h-9 px-3 rounded-full border text-[11px] font-mono tracking-wider uppercase flex items-center gap-2 transition-all ${
-                audioEnabled
-                  ? 'bg-[#d8b982]/15 border-[#d8b982]/50 text-[#f2dab0]'
-                  : 'bg-[#0d0d10]/70 border-[#f4f0e8]/10 text-[#9c978d] hover:text-[#f4f0e8] hover:border-[#f4f0e8]/25'
-              }`}
-            >
-              {audioEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-              <span className="hidden md:inline">{audioEnabled ? 'SFX ON' : 'SFX OFF'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                audioEngine.playClick();
-                onOpenAI();
-              }}
-              data-cursor="ASK AI"
-              className="h-9 px-3.5 rounded-full bg-[#6de4d4]/10 border border-[#6de4d4]/30 text-[#6de4d4] hover:bg-[#6de4d4]/20 text-[11px] font-mono tracking-wider uppercase flex items-center gap-1.5 transition-all"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Aether AI</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                audioEngine.playClick();
-                onOpenCommand();
-              }}
-              data-cursor="MENU"
-              className="h-9 px-3.5 rounded-full bg-[#f4f0e8] text-[#060607] hover:bg-[#e5cfa8] text-[11px] font-mono font-semibold tracking-wider uppercase flex items-center gap-1.5 transition-all"
-            >
-              <Command className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">⌘K</span>
-            </button>
-          </div>
-        </div>
-      </motion.header>
-
-      {/* Floating Spatial Bottom Glass Navigation Dock */}
-      <motion.nav
-        initial={{ y: 60, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        aria-label="Primary section navigation"
-        className="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[96vw]"
-      >
-        <div className="flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-full bg-[#0b0b0e]/90 backdrop-blur-2xl border border-[#f4f0e8]/[0.12] shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
-          {dockSections.map((item) => {
-            const isActive = activeSection === item.id;
+        {/* Center Desktop Links */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+          {navLinks.map((link) => {
+            const active = activeSection === link.id;
             return (
               <a
-                key={item.id}
-                href={`#${item.id}`}
+                key={link.id}
+                href={`#${link.id}`}
                 onClick={() => audioEngine.playClick()}
-                className={`relative px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-sans font-medium whitespace-nowrap transition-colors ${
-                  isActive ? 'text-[#060607]' : 'text-[#9c978d] hover:text-[#f4f0e8]'
+                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  active ? 'text-white' : 'text-white/60 hover:text-white'
                 }`}
               >
-                {isActive && (
+                {active && (
                   <motion.span
-                    layoutId="activeDockPill"
+                    layoutId="scrollyNavPill"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#f4f0e8] to-[#e5cfa8] -z-10"
+                    className="absolute inset-0 rounded-full bg-white/10 border border-white/15 -z-10"
                   />
                 )}
-                <span className={`font-mono text-[9px] mr-1.5 hidden md:inline ${isActive ? 'text-[#060607]/60' : 'text-[#615d56]'}`}>
-                  {item.num}
-                </span>
-                <span className="sm:hidden">{item.shortLabel}</span>
-                <span className="hidden sm:inline">{item.label}</span>
+                {link.label}
               </a>
             );
           })}
+        </nav>
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 font-mono text-[10px] text-white/65">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse" />
+            <span>CTG {timeString || 'UTC+6'}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onToggleAudio}
+            aria-label={audioEnabled ? 'Mute sound' : 'Enable sound'}
+            className={`h-8 px-2.5 rounded-full border text-[10px] font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all ${
+              audioEnabled
+                ? 'bg-[#ff5a1f]/15 border-[#ff5a1f]/50 text-[#fdba74]'
+                : 'bg-white/[0.04] border-white/10 text-white/60 hover:text-white'
+            }`}
+          >
+            {audioEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+            <span className="hidden lg:inline">{audioEnabled ? 'SFX' : 'MUTE'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playClick();
+              onOpenAI();
+            }}
+            className="h-8 px-3 rounded-full bg-[#38bdf8]/12 border border-[#38bdf8]/35 text-[#bae6fd] hover:bg-[#38bdf8]/22 text-[10px] font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#38bdf8]" />
+            <span className="hidden sm:inline">Aether AI</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playClick();
+              onOpenCommand();
+            }}
+            aria-label="Open quick command palette"
+            className="h-8 px-3 rounded-full bg-white text-[#09090d] hover:bg-white/90 text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all"
+          >
+            <Command className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">⌘K</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle mobile menu"
+            className="md:hidden h-8 w-8 rounded-full bg-white/[0.06] border border-white/12 flex items-center justify-center text-white/80"
+          >
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
-      </motion.nav>
-    </>
+      </div>
+
+      {/* Mobile Dropdown */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.22 }}
+            className="md:hidden mx-auto mt-2.5 max-w-sm rounded-3xl bg-[#0d0f17]/95 backdrop-blur-2xl border border-white/12 p-4 shadow-2xl flex flex-col gap-1"
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={() => {
+                  audioEngine.playClick();
+                  setMobileOpen(false);
+                }}
+                className="px-4 py-2.5 rounded-2xl text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };
 

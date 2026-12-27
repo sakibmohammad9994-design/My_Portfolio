@@ -4,13 +4,13 @@ import { Mail, Phone, Copy, Check, ArrowUpRight, Send, MapPin, Sparkles } from '
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { audioEngine } from '../../utils/audioEngine';
 
-const atelierEase = [0.16, 1, 0.3, 1] as const;
+const cinemaEase = [0.16, 1, 0.3, 1] as const;
 
 const INQUIRY_TYPES = [
-  'Full-Time Engineering Role',
-  'AI / RAG System Build',
-  'Full-Stack Web Product',
-  'Research & Consulting',
+  'Full-Time Role',
+  'AI / RAG System',
+  'Full-Stack Web App',
+  'Research / Consulting',
 ];
 
 const ContactSection: React.FC = () => {
@@ -55,7 +55,7 @@ const ContactSection: React.FC = () => {
   const formattedSubject = `[${selectedType}] Inquiry from ${senderName.trim() || 'Portfolio Visitor'}`;
   const formattedBody = `Hi Sakib,\n\nInquiry Type: ${selectedType}\nFrom: ${
     senderName.trim() || 'A visitor from your portfolio'
-  }\n\n${message.trim() || 'I saw your portfolio and would love to discuss an opportunity together.'}\n\nBest regards,`;
+  }\n\n${message.trim() || 'I saw your scrollytelling portfolio and would love to connect about working together.'}\n\nBest regards,`;
 
   const mailtoHref = `mailto:${PERSONAL_INFO.emailPrimary}?subject=${encodeURIComponent(
     formattedSubject
@@ -64,55 +64,44 @@ const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="w-full py-28 sm:py-36 px-5 md:px-10 max-w-[1440px] mx-auto border-t border-[#f4f0e8]/[0.08] relative z-10"
+      className="w-full py-28 sm:py-36 px-5 md:px-10 max-w-[1380px] mx-auto border-t border-white/[0.07] relative z-10"
     >
-      {/* Masthead */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-[#f4f0e8]/[0.08]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-white/[0.08]">
         <div>
-          <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#d8b982] mb-3">
-            05 // DIRECT DISPATCH TERMINAL
+          <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#38bdf8] mb-3">
+            04 // DIRECT DISPATCH
           </p>
-          <h2 className="font-serif text-[clamp(2.6rem,5.5vw,4.8rem)] leading-[0.95] tracking-[-0.03em] text-[#f4f0e8]">
-            Let&apos;s architect something <span className="italic text-[#d8b982]">unforgettable.</span>
+          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em] text-white">
+            Let&apos;s build something <span className="text-gradient-ember">extraordinary.</span>
           </h2>
         </div>
-        <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0e0e12] border border-[#f4f0e8]/10 text-xs font-mono text-[#9c978d] w-fit">
-          <span className="w-2 h-2 rounded-full bg-[#6de4d4] animate-pulse" />
+        <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-white/65 w-fit whitespace-nowrap flex-shrink-0">
+          <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
           <span>CHITTAGONG ·</span>
-          <span className="text-[#f4f0e8]">{localTime || 'UTC+6'}</span>
+          <span className="text-white">{localTime || 'UTC+6'}</span>
         </div>
       </div>
 
-      {/* Main Dispatch Container with Subtle Nocturne Backdrop */}
       <motion.div
-        initial={{ opacity: 0, y: 28 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.9, ease: atelierEase }}
-        className="relative rounded-[34px] overflow-hidden border border-[#d8b982]/25 bg-[#0b0b0f] shadow-[0_40px_110px_rgba(0,0,0,0.85)]"
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.75, ease: cinemaEase }}
+        className="scrolly-glass rounded-[32px] overflow-hidden relative"
       >
-        {/* Atmospheric Soft-Blended Photo Backdrop */}
-        <div className="absolute inset-0 pointer-events-none">
-          <img
-            src={`${import.meta.env.BASE_URL}car-contact.jpg`}
-            alt=""
-            aria-hidden="true"
-            className="w-full h-full object-cover object-center opacity-[0.16] grayscale-[35%] scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#060607]/95 via-[#09090d]/85 to-[#060607]/95" />
-          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#d8b982]/10 blur-[120px]" />
-        </div>
+        {/* Dual-tone Atmospheric Glows */}
+        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#1d4ed8]/18 blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#ff5a1f]/18 blur-[120px]" />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 p-7 sm:p-10 lg:p-14">
-          {/* Left: Interactive Smart Brief Composer (7 cols) */}
+          {/* Smart Brief Composer */}
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#6de4d4] mb-4">
+              <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#fb923c] mb-4">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>QUICK BRIEF COMPOSER</span>
               </div>
 
-              {/* Inquiry Type Chips */}
               <div className="flex flex-wrap gap-2 mb-6">
                 {INQUIRY_TYPES.map((type) => {
                   const active = selectedType === type;
@@ -124,10 +113,10 @@ const ContactSection: React.FC = () => {
                         audioEngine.playClick();
                         setSelectedType(type);
                       }}
-                      className={`px-3.5 py-2 rounded-full text-xs font-sans transition-all border ${
+                      className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all border ${
                         active
-                          ? 'bg-[#d8b982]/18 border-[#d8b982]/60 text-[#f2dab0]'
-                          : 'bg-[#121218]/75 border-[#f4f0e8]/10 text-[#9c978d] hover:text-[#f4f0e8]'
+                          ? 'bg-[#ff5a1f]/18 border-[#ff5a1f]/60 text-white'
+                          : 'bg-white/[0.04] border-white/10 text-white/65 hover:text-white'
                       }`}
                     >
                       {type}
@@ -138,28 +127,28 @@ const ContactSection: React.FC = () => {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block font-mono text-[10px] tracking-[0.18em] uppercase text-[#9c978d] mb-2">
+                  <label className="block font-mono text-[10px] tracking-[0.18em] uppercase text-white/55 mb-2">
                     YOUR NAME OR COMPANY
                   </label>
                   <input
                     type="text"
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
-                    placeholder="e.g. Alex from Vercel / Tech Founder"
-                    className="w-full rounded-2xl bg-[#07070a]/90 border border-[#f4f0e8]/12 focus:border-[#d8b982]/60 px-4 py-3.5 text-sm text-[#f4f0e8] placeholder-[#615d56] outline-none transition-colors"
+                    placeholder="e.g. Sarah from Vercel / Startup Founder"
+                    className="w-full rounded-2xl bg-[#09090d]/85 border border-white/12 focus:border-[#38bdf8]/65 px-4 py-3.5 text-sm text-white placeholder-white/35 outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] tracking-[0.18em] uppercase text-[#9c978d] mb-2">
+                  <label className="block font-mono text-[10px] tracking-[0.18em] uppercase text-white/55 mb-2">
                     PROJECT OR OPPORTUNITY BRIEF
                   </label>
                   <textarea
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share a quick note about the role, timeline, or system you want to build..."
-                    className="w-full rounded-2xl bg-[#07070a]/90 border border-[#f4f0e8]/12 focus:border-[#d8b982]/60 px-4 py-3.5 text-sm text-[#f4f0e8] placeholder-[#615d56] outline-none resize-none transition-colors"
+                    placeholder="Tell me about the role, timeline, or system you're planning to ship..."
+                    className="w-full rounded-2xl bg-[#09090d]/85 border border-white/12 focus:border-[#ff5a1f]/65 px-4 py-3.5 text-sm text-white placeholder-white/35 outline-none resize-none transition-colors"
                   />
                 </div>
               </div>
@@ -169,8 +158,7 @@ const ContactSection: React.FC = () => {
               <a
                 href={mailtoHref}
                 onClick={() => audioEngine.playHarmonic()}
-                data-cursor="SEND ↗"
-                className="btn-gold-solid"
+                className="btn-cinema-ember"
               >
                 <Send className="w-4 h-4" />
                 <span>Dispatch via Email</span>
@@ -178,18 +166,22 @@ const ContactSection: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => copyValue('brief', `To: ${PERSONAL_INFO.emailPrimary}\nSubject: ${formattedSubject}\n\n${formattedBody}`)}
-                data-cursor="COPY"
-                className="btn-atelier-ghost"
+                onClick={() =>
+                  copyValue(
+                    'brief',
+                    `To: ${PERSONAL_INFO.emailPrimary}\nSubject: ${formattedSubject}\n\n${formattedBody}`
+                  )
+                }
+                className="btn-cinema-glass"
               >
                 {copiedKey === 'brief' ? (
                   <>
-                    <Check className="w-4 h-4 text-[#6de4d4]" />
-                    <span className="text-[#6de4d4]">Brief Copied!</span>
+                    <Check className="w-4 h-4 text-[#38bdf8]" />
+                    <span className="text-[#38bdf8]">Brief Copied!</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4 text-[#d8b982]" />
+                    <Copy className="w-4 h-4 text-[#fb923c]" />
                     <span>Copy Formatted Brief</span>
                   </>
                 )}
@@ -197,30 +189,29 @@ const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Direct Executive Channels (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-4 justify-between lg:border-l lg:border-[#f4f0e8]/[0.08] lg:pl-10">
+          {/* Direct Channels */}
+          <div className="lg:col-span-5 flex flex-col gap-4 justify-between lg:border-l lg:border-white/[0.08] lg:pl-10">
             <div className="space-y-4">
-              {/* Primary Email Card */}
-              <div className="p-5 rounded-2xl bg-[#101015]/85 border border-[#f4f0e8]/[0.09] hover:border-[#d8b982]/40 transition-colors">
-                <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.18em] uppercase text-[#9c978d] mb-2">
+              <div className="p-5 rounded-2xl bg-[#09090d]/70 border border-white/[0.09] hover:border-[#ff5a1f]/40 transition-colors">
+                <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.18em] uppercase text-white/50 mb-2">
                   <span>PRIMARY EMAIL</span>
-                  <Mail className="w-3.5 h-3.5 text-[#d8b982]" />
+                  <Mail className="w-3.5 h-3.5 text-[#ff5a1f]" />
                 </div>
                 <a
                   href={`mailto:${PERSONAL_INFO.emailPrimary}`}
-                  className="font-sans font-medium text-base text-[#f4f0e8] hover:text-[#f2dab0] transition-colors break-all"
+                  className="font-medium text-base text-white hover:text-[#fdba74] transition-colors break-all"
                 >
                   {PERSONAL_INFO.emailPrimary}
                 </a>
                 <button
                   type="button"
                   onClick={() => copyValue('email', PERSONAL_INFO.emailPrimary)}
-                  className="mt-3 flex items-center gap-1.5 text-[11px] font-mono text-[#d8b982] hover:text-[#f4f0e8] transition-colors"
+                  className="mt-3 flex items-center gap-1.5 text-[11px] font-mono text-[#fb923c] hover:text-white transition-colors"
                 >
                   {copiedKey === 'email' ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#6de4d4]" />
-                      <span className="text-[#6de4d4]">COPIED TO CLIPBOARD</span>
+                      <Check className="w-3.5 h-3.5 text-[#38bdf8]" />
+                      <span className="text-[#38bdf8]">COPIED TO CLIPBOARD</span>
                     </>
                   ) : (
                     <>
@@ -231,27 +222,26 @@ const ContactSection: React.FC = () => {
                 </button>
               </div>
 
-              {/* Direct Phone / WhatsApp Card */}
-              <div className="p-5 rounded-2xl bg-[#101015]/85 border border-[#f4f0e8]/[0.09] hover:border-[#d8b982]/40 transition-colors">
-                <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.18em] uppercase text-[#9c978d] mb-2">
+              <div className="p-5 rounded-2xl bg-[#09090d]/70 border border-white/[0.09] hover:border-[#38bdf8]/40 transition-colors">
+                <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.18em] uppercase text-white/50 mb-2">
                   <span>PHONE &amp; WHATSAPP</span>
-                  <Phone className="w-3.5 h-3.5 text-[#6de4d4]" />
+                  <Phone className="w-3.5 h-3.5 text-[#38bdf8]" />
                 </div>
                 <a
                   href={`tel:${PERSONAL_INFO.phone}`}
-                  className="font-mono text-lg text-[#f4f0e8] hover:text-[#6de4d4] transition-colors"
+                  className="font-mono text-lg text-white hover:text-[#38bdf8] transition-colors"
                 >
                   +88 {PERSONAL_INFO.phone}
                 </a>
                 <button
                   type="button"
                   onClick={() => copyValue('phone', PERSONAL_INFO.phone)}
-                  className="mt-3 flex items-center gap-1.5 text-[11px] font-mono text-[#9c978d] hover:text-[#f4f0e8] transition-colors"
+                  className="mt-3 flex items-center gap-1.5 text-[11px] font-mono text-white/60 hover:text-white transition-colors"
                 >
                   {copiedKey === 'phone' ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#6de4d4]" />
-                      <span className="text-[#6de4d4]">PHONE COPIED</span>
+                      <Check className="w-3.5 h-3.5 text-[#38bdf8]" />
+                      <span className="text-[#38bdf8]">PHONE COPIED</span>
                     </>
                   ) : (
                     <>
@@ -262,13 +252,12 @@ const ContactSection: React.FC = () => {
                 </button>
               </div>
 
-              {/* Base & Profiles */}
-              <div className="p-5 rounded-2xl bg-[#101015]/85 border border-[#f4f0e8]/[0.09]">
-                <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.18em] uppercase text-[#9c978d] mb-3">
+              <div className="p-5 rounded-2xl bg-[#09090d]/70 border border-white/[0.09]">
+                <div className="flex items-center justify-between text-[10px] font-mono tracking-[0.18em] uppercase text-white/50 mb-3">
                   <span>BASE &amp; PROFILES</span>
-                  <MapPin className="w-3.5 h-3.5 text-[#9c978d]" />
+                  <MapPin className="w-3.5 h-3.5 text-white/50" />
                 </div>
-                <p className="text-xs text-[#b7b1a6] mb-4">{PERSONAL_INFO.location}</p>
+                <p className="text-xs text-white/65 mb-4">{PERSONAL_INFO.location}</p>
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { name: 'GitHub', url: 'https://github.com/sakibmohammad9994-design' },
@@ -281,7 +270,7 @@ const ContactSection: React.FC = () => {
                       href={s.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#07070a] border border-[#f4f0e8]/[0.07] hover:border-[#d8b982]/40 text-xs text-[#ded8cc] hover:text-[#f2dab0] transition-colors"
+                      className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] border border-white/[0.07] hover:border-[#38bdf8]/45 text-xs text-white/80 hover:text-white transition-colors"
                     >
                       <span>{s.name}</span>
                       <ArrowUpRight className="w-3 h-3 opacity-60" />
@@ -291,7 +280,7 @@ const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#615d56]">
+            <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-white/40">
               TYPICAL RESPONSE TIME: UNDER 12 HOURS (UTC+6)
             </p>
           </div>

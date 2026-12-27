@@ -14,7 +14,7 @@ import {
 import { RESEARCH_TOPICS, SKILLS_DATA } from '../../data/portfolioData';
 import { audioEngine } from '../../utils/audioEngine';
 
-const atelierEase = [0.16, 1, 0.3, 1] as const;
+const cinemaEase = [0.16, 1, 0.3, 1] as const;
 
 const researchIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   DatabaseZap,
@@ -34,7 +34,6 @@ const skillIconMap: Record<string, React.ComponentType<{ className?: string }>> 
 
 const ResearchAndSkillsSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
-
   const categories = ['All', ...SKILLS_DATA.map((c) => c.category)];
   const visibleCategories =
     activeCategory === 'All'
@@ -44,65 +43,60 @@ const ResearchAndSkillsSection: React.FC = () => {
   return (
     <section
       id="research"
-      className="w-full py-28 sm:py-36 px-5 md:px-10 max-w-[1440px] mx-auto border-t border-[#f4f0e8]/[0.08] relative z-10"
+      className="w-full py-28 sm:py-36 px-5 md:px-10 max-w-[1380px] mx-auto border-t border-white/[0.07] relative z-10"
     >
-      {/* Part 1: Applied AI & Systems Research Lab */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-[#f4f0e8]/[0.08]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-white/[0.08]">
         <div>
-          <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#6de4d4] mb-3">
-            03 // AI RESEARCH LAB &amp; STACK MATRIX
+          <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#38bdf8] mb-3">
+            02 // APPLIED AI LAB &amp; TECH STACK
           </p>
-          <h2 className="font-serif text-[clamp(2.6rem,5.5vw,4.8rem)] leading-[0.95] tracking-[-0.03em] text-[#f4f0e8]">
-            Applied Intelligence <span className="italic text-[#d8b982]">&amp; Craft.</span>
+          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em] text-white">
+            Intelligence <span className="text-gradient-ember">&amp; Architecture.</span>
           </h2>
         </div>
-        <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#615d56] md:text-right">
-          RAG · VECTOR SEARCH · FULL-STACK<br />
-          EXPLORATORY R&amp;D
+        <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-white/45 md:text-right">
+          RAG · PGVECTOR · REACT 19 · NODE.JS
         </p>
       </div>
 
-      {/* 4 Research Pillar Bento Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-24">
+      {/* 4 Research Pillar Glass Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-20">
         {RESEARCH_TOPICS.map((topic, idx) => {
           const Icon = researchIconMap[topic.icon] || Sparkles;
           return (
             <motion.div
               key={topic.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.8, delay: idx * 0.08, ease: atelierEase }}
-              className="atelier-panel rounded-[26px] p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden group"
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.65, delay: idx * 0.06, ease: cinemaEase }}
+              className="scrolly-glass rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden group"
             >
-              <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-[#6de4d4]/[0.07] blur-[55px] group-hover:bg-[#d8b982]/[0.14] transition-colors pointer-events-none" />
-
+              <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-[#38bdf8]/10 group-hover:bg-[#ff5a1f]/15 blur-[55px] transition-colors pointer-events-none" />
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-11 h-11 rounded-2xl bg-[#131319] border border-[#d8b982]/25 flex items-center justify-center text-[#6de4d4] group-hover:text-[#f2dab0] group-hover:border-[#d8b982]/50 transition-colors">
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-10 h-10 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#38bdf8] group-hover:text-[#fb923c] group-hover:border-[#ff5a1f]/40 transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#615d56]">
-                    LAB // 0{idx + 1}
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
+                    LAB 0{idx + 1}
                   </span>
                 </div>
-
-                <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#d8b982] mb-2">
+                <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#fb923c] mb-1.5">
                   {topic.focus}
                 </p>
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#f4f0e8] leading-tight mb-3">
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-white mb-2.5">
                   {topic.title}
                 </h3>
-                <p className="font-sans text-sm text-[#9c978d] leading-[1.7] mb-6">
+                <p className="text-sm text-white/65 leading-relaxed mb-6">
                   {topic.description}
                 </p>
               </div>
-
-              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#f4f0e8]/[0.07]">
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.07]">
                 {topic.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-full bg-[#0a0a0e] border border-[#f4f0e8]/[0.08] font-mono text-[10px] text-[#b7b1a6]"
+                    className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] font-mono text-[10px] text-white/70"
                   >
                     {tag}
                   </span>
@@ -113,18 +107,17 @@ const ResearchAndSkillsSection: React.FC = () => {
         })}
       </div>
 
-      {/* Part 2: Interactive Filterable Technology Specification */}
+      {/* Filterable Engineering Stack Matrix */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
-          <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#d8b982] mb-2">
-            TECHNICAL SPECIFICATION
+          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#fb923c] mb-1.5">
+            TECHNICAL ARSENAL
           </p>
-          <h3 className="font-serif text-3xl sm:text-4xl text-[#f4f0e8]">
-            The Engineering <span className="italic text-[#9c978d]">Matrix</span>
+          <h3 className="font-display font-bold text-2xl sm:text-3xl text-white">
+            Full-Stack &amp; AI Matrix
           </h3>
         </div>
 
-        {/* Interactive Filter Pills */}
         <div className="flex flex-wrap gap-2">
           {categories.map((cat) => {
             const active = activeCategory === cat;
@@ -136,11 +129,10 @@ const ResearchAndSkillsSection: React.FC = () => {
                   audioEngine.playClick();
                   setActiveCategory(cat);
                 }}
-                data-cursor="FILTER"
                 className={`px-3.5 py-2 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase transition-all border ${
                   active
-                    ? 'bg-gradient-to-r from-[#f4f0e8] to-[#e5cfa8] text-[#060607] border-transparent font-semibold'
-                    : 'bg-[#0d0d11] text-[#9c978d] border-[#f4f0e8]/10 hover:border-[#d8b982]/40 hover:text-[#f4f0e8]'
+                    ? 'bg-gradient-to-r from-[#ff5a1f] to-[#fb923c] text-white border-transparent font-semibold shadow-[0_6px_22px_rgba(255,90,31,0.35)]'
+                    : 'bg-white/[0.04] text-white/65 border-white/10 hover:border-[#38bdf8]/45 hover:text-white'
                 }`}
               >
                 {cat === 'All' ? 'All Systems' : cat.split(' ')[0]}
@@ -150,7 +142,6 @@ const ResearchAndSkillsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Filtered Matrix Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {visibleCategories.map((cat, idx) => {
           const Icon = skillIconMap[cat.icon] || Code2;
@@ -158,56 +149,51 @@ const ResearchAndSkillsSection: React.FC = () => {
             <motion.div
               key={cat.category}
               layout
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: idx * 0.06, ease: atelierEase }}
-              className="atelier-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ duration: 0.6, delay: idx * 0.05, ease: cinemaEase }}
+              className="scrolly-glass rounded-3xl p-6 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#f4f0e8]/[0.08]">
+                <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.08]">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-8 h-8 rounded-xl bg-[#14141a] border border-[#d8b982]/25 flex items-center justify-center text-[#d8b982]">
+                    <span className="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#38bdf8]">
                       <Icon className="w-4 h-4" />
                     </span>
-                    <h4 className="font-sans font-semibold text-sm text-[#f4f0e8]">
+                    <h4 className="font-display font-semibold text-sm text-white">
                       {cat.category}
                     </h4>
                   </div>
-                  <span className="font-mono text-[10px] text-[#615d56]">
+                  <span className="font-mono text-[10px] text-white/40">
                     {cat.skills.length} TOOLS
                   </span>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-3.5">
                   {cat.skills.map((skill) => (
                     <div key={skill.name}>
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="font-sans font-medium text-sm text-[#f4f0e8] flex items-center gap-2">
+                      <div className="flex items-center justify-between gap-2 mb-0.5">
+                        <span className="font-medium text-sm text-white flex items-center gap-2">
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
-                              skill.highlight ? 'bg-[#6de4d4]' : 'bg-[#615d56]'
+                              skill.highlight ? 'bg-[#ff5a1f]' : 'bg-white/30'
                             }`}
                           />
                           {skill.name}
                         </span>
                         {skill.highlight && (
-                          <span className="font-mono text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 rounded bg-[#d8b982]/12 border border-[#d8b982]/30 text-[#f2dab0]">
+                          <span className="font-mono text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 rounded bg-[#38bdf8]/12 border border-[#38bdf8]/30 text-[#bae6fd]">
                             Core
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-[#9c978d] leading-relaxed pl-3.5">
+                      <p className="text-xs text-white/55 leading-relaxed pl-3.5">
                         {skill.description}
                       </p>
                     </div>
                   ))}
                 </div>
-              </div>
-
-              <div className="mt-7 pt-3.5 border-t border-[#f4f0e8]/[0.06] flex items-center justify-between font-mono text-[10px] text-[#615d56]">
-                <span>PRODUCTION VERIFIED</span>
-                <span className="text-[#d8b982]">ATELIER // 26</span>
               </div>
             </motion.div>
           );

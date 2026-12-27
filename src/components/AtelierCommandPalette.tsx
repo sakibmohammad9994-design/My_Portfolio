@@ -33,12 +33,7 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (open) onClose();
-      } else if (e.key === 'Escape' && open) {
-        onClose();
-      }
+      if (e.key === 'Escape' && open) onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -62,7 +57,7 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
       setCopiedKey(key);
       setTimeout(() => setCopiedKey(null), 2000);
     } catch {
-      // ignore clipboard errors
+      // ignore
     }
   };
 
@@ -72,7 +67,7 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
       group: 'Intelligence',
       label: 'Ask Aether — Sakib AI Concierge',
       hint: 'Interactive Assistant',
-      icon: <Sparkles className="w-4 h-4 text-[#6de4d4]" />,
+      icon: <Sparkles className="w-4 h-4 text-[#38bdf8]" />,
       action: () => {
         audioEngine.playClick();
         onClose();
@@ -82,67 +77,57 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
     {
       id: 'audio',
       group: 'Atmosphere',
-      label: audioEnabled ? 'Mute Tactile Sound Design' : 'Enable Tactile Sound Design',
-      hint: audioEnabled ? 'Currently ON' : 'Currently OFF',
-      icon: audioEnabled ? <Volume2 className="w-4 h-4 text-[#d8b982]" /> : <VolumeX className="w-4 h-4 text-[#9c978d]" />,
-      action: () => {
-        onToggleAudio();
-      },
+      label: audioEnabled ? 'Mute Tactile Sound Effects' : 'Enable Tactile Sound Effects',
+      hint: audioEnabled ? 'ON' : 'OFF',
+      icon: audioEnabled ? <Volume2 className="w-4 h-4 text-[#ff5a1f]" /> : <VolumeX className="w-4 h-4 text-white/50" />,
+      action: onToggleAudio,
     },
     {
       id: 'nav-hero',
       group: 'Navigation',
-      label: '00 // Opening Monolith (Hero)',
-      hint: 'Section',
-      icon: <Compass className="w-4 h-4 text-[#d8b982]" />,
+      label: '00 // Cinematic Scrollytelling Hero',
+      hint: 'Top',
+      icon: <Compass className="w-4 h-4 text-[#38bdf8]" />,
       action: () => jumpTo('hero'),
-    },
-    {
-      id: 'nav-about',
-      group: 'Navigation',
-      label: '01 // Dossier & Editorial Filmstrip',
-      hint: 'About Sakib',
-      icon: <Compass className="w-4 h-4 text-[#d8b982]" />,
-      action: () => jumpTo('about'),
     },
     {
       id: 'nav-projects',
       group: 'Navigation',
-      label: '02 // Selected Works Exhibition',
-      hint: '3 Live Systems',
-      icon: <Compass className="w-4 h-4 text-[#d8b982]" />,
+      label: '01 // Featured Case Studies',
+      hint: '3 Live Apps',
+      icon: <Compass className="w-4 h-4 text-[#ff5a1f]" />,
       action: () => jumpTo('projects'),
     },
     {
       id: 'nav-research',
       group: 'Navigation',
-      label: '03 // AI Research Lab & Tech Matrix',
+      label: '02 // Applied AI Lab & Tech Stack',
       hint: 'RAG · Full-Stack',
-      icon: <Terminal className="w-4 h-4 text-[#6de4d4]" />,
+      icon: <Terminal className="w-4 h-4 text-[#38bdf8]" />,
       action: () => jumpTo('research'),
     },
     {
       id: 'nav-ledger',
       group: 'Navigation',
-      label: '04 // Experience & Academic Credentials',
-      hint: 'IIUC CSE · Honors',
-      icon: <Compass className="w-4 h-4 text-[#d8b982]" />,
+      label: '03 // Experience & Academic Credentials',
+      hint: 'IIUC CSE',
+      icon: <Compass className="w-4 h-4 text-[#ff5a1f]" />,
       action: () => jumpTo('ledger'),
     },
     {
       id: 'nav-contact',
       group: 'Navigation',
-      label: '05 // Direct Dispatch & Message Composer',
+      label: '04 // Direct Dispatch & Contact',
       hint: 'Connect',
-      icon: <Compass className="w-4 h-4 text-[#d8b982]" />,
+      icon: <Compass className="w-4 h-4 text-[#38bdf8]" />,
       action: () => jumpTo('contact'),
     },
     ...PROJECTS_DATA.filter((p) => p.liveUrl).map((p) => ({
       id: `live-${p.id}`,
       group: 'Live Deployments',
       label: `Launch ${p.title}`,
-      hint: 'Opens Live App ↗',
-      icon: <ArrowUpRight className="w-4 h-4 text-[#f2dab0]" />,
+      hint: 'Live App ↗',
+      icon: <ArrowUpRight className="w-4 h-4 text-[#fb923c]" />,
       action: () => {
         audioEngine.playClick();
         window.open(p.liveUrl, '_blank', 'noopener,noreferrer');
@@ -154,15 +139,15 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
       group: 'Direct Actions',
       label: copiedKey === 'email' ? 'Copied deltaframex@gmail.com!' : `Copy Email (${PERSONAL_INFO.emailPrimary})`,
       hint: 'Clipboard',
-      icon: copiedKey === 'email' ? <Check className="w-4 h-4 text-[#6de4d4]" /> : <Copy className="w-4 h-4 text-[#9c978d]" />,
+      icon: copiedKey === 'email' ? <Check className="w-4 h-4 text-[#38bdf8]" /> : <Copy className="w-4 h-4 text-white/60" />,
       action: () => copyText('email', PERSONAL_INFO.emailPrimary),
     },
     {
       id: 'copy-phone',
       group: 'Direct Actions',
       label: copiedKey === 'phone' ? 'Copied Phone Number!' : `Copy Phone (${PERSONAL_INFO.phone})`,
-      hint: 'WhatsApp / Direct',
-      icon: copiedKey === 'phone' ? <Check className="w-4 h-4 text-[#6de4d4]" /> : <Copy className="w-4 h-4 text-[#9c978d]" />,
+      hint: 'WhatsApp',
+      icon: copiedKey === 'phone' ? <Check className="w-4 h-4 text-[#38bdf8]" /> : <Copy className="w-4 h-4 text-white/60" />,
       action: () => copyText('phone', PERSONAL_INFO.phone),
     },
   ], [audioEnabled, copiedKey, onClose, onOpenAI, onToggleAudio]);
@@ -185,46 +170,44 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
+          transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[9500] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4"
+          className="fixed inset-0 z-[9600] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4"
         >
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Atelier Quick Command Palette"
+            aria-label="Quick Command Palette"
             initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-3xl bg-[#0d0d11]/95 border border-[#d8b982]/25 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden"
+            className="w-full max-w-xl rounded-3xl bg-[#0c0e16]/95 border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden"
           >
-            {/* Search Input */}
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-[#f4f0e8]/[0.08]">
-              <Search className="w-4 h-4 text-[#d8b982]" />
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10">
+              <Search className="w-4 h-4 text-[#38bdf8]" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command, section, or project..."
-                className="w-full bg-transparent text-sm text-[#f4f0e8] placeholder-[#615d56] outline-none font-sans"
+                className="w-full bg-transparent text-sm text-white placeholder-white/40 outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-full text-[#9c978d] hover:text-[#f4f0e8] hover:bg-white/5"
                 aria-label="Close command palette"
+                className="p-1.5 rounded-full text-white/60 hover:text-white hover:bg-white/10"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Results */}
             <div className="max-h-[54vh] overflow-y-auto p-2.5 space-y-1">
               {filtered.length === 0 ? (
-                <div className="py-10 text-center text-xs font-mono text-[#615d56]">
+                <div className="py-10 text-center text-xs font-mono text-white/40">
                   No matching commands found.
                 </div>
               ) : (
@@ -233,22 +216,22 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
                     key={item.id}
                     type="button"
                     onClick={item.action}
-                    className="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-left hover:bg-[#d8b982]/10 border border-transparent hover:border-[#d8b982]/20 transition-all group"
+                    className="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-left hover:bg-white/[0.06] border border-transparent hover:border-[#ff5a1f]/30 transition-all group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-8 h-8 rounded-xl bg-[#141419] border border-[#f4f0e8]/[0.06] flex items-center justify-center flex-shrink-0">
+                      <span className="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center flex-shrink-0">
                         {item.icon}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-sm font-sans text-[#f4f0e8] group-hover:text-[#f2dab0] truncate">
+                        <div className="text-sm text-white group-hover:text-[#fdba74] truncate">
                           {item.label}
                         </div>
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-[#615d56]">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-white/40">
                           {item.group}
                         </div>
                       </div>
                     </div>
-                    <span className="font-mono text-[10px] text-[#9c978d] ml-3 flex-shrink-0">
+                    <span className="font-mono text-[10px] text-white/55 ml-3 flex-shrink-0">
                       {item.hint}
                     </span>
                   </button>
@@ -256,9 +239,8 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
               )}
             </div>
 
-            {/* Footer Hints */}
-            <div className="px-5 py-3 border-t border-[#f4f0e8]/[0.07] bg-[#08080a] flex items-center justify-between text-[10px] font-mono text-[#615d56]">
-              <span>SAKIB.OS // QUICK COMMAND</span>
+            <div className="px-5 py-3 border-t border-white/10 bg-[#08090e] flex items-center justify-between text-[10px] font-mono text-white/40">
+              <span>SAKIB // QUICK COMMAND</span>
               <span>ESC TO CLOSE</span>
             </div>
           </motion.div>

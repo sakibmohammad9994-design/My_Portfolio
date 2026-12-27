@@ -16,61 +16,54 @@ import { PROJECTS_DATA } from '../../data/portfolioData';
 import { ProjectItem } from '../../types';
 import { audioEngine } from '../../utils/audioEngine';
 
-const atelierEase = [0.16, 1, 0.3, 1] as const;
+const cinemaEase = [0.16, 1, 0.3, 1] as const;
 
-// Bespoke handcrafted interactive visual plates for each flagship project
 const ProjectVisualPlate: React.FC<{ projectId: string }> = ({ projectId }) => {
   if (projectId === 'aetheric-intelligence') {
     return (
-      <div className="relative w-full h-full min-h-[260px] sm:min-h-[300px] rounded-2xl bg-[#08080c] border border-[#f4f0e8]/[0.08] overflow-hidden p-5 flex flex-col justify-between select-none">
-        {/* Ambient radial glow */}
-        <div className="absolute -top-12 -right-12 w-56 h-56 rounded-full bg-[#6de4d4]/15 blur-[60px] pointer-events-none" />
-        <div className="absolute -bottom-12 -left-12 w-56 h-56 rounded-full bg-[#d8b982]/15 blur-[60px] pointer-events-none" />
+      <div className="relative w-full min-h-[245px] rounded-2xl bg-[#0b0d14] border border-white/[0.08] overflow-hidden p-5 flex flex-col justify-between select-none">
+        <div className="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-[#38bdf8]/16 blur-[55px] pointer-events-none" />
+        <div className="absolute -bottom-12 -right-12 w-48 h-48 rounded-full bg-[#ff5a1f]/18 blur-[55px] pointer-events-none" />
 
-        {/* Header Telemetry */}
         <div className="relative z-10 flex items-center justify-between text-[10px] font-mono tracking-[0.16em] uppercase">
-          <span className="flex items-center gap-1.5 text-[#6de4d4]">
+          <span className="flex items-center gap-1.5 text-[#38bdf8]">
             <Cpu className="w-3.5 h-3.5" />
             RAG VECTOR ENGINE
           </span>
-          <span className="px-2 py-0.5 rounded bg-[#6de4d4]/10 border border-[#6de4d4]/25 text-[#6de4d4]">
+          <span className="px-2 py-0.5 rounded bg-[#ff5a1f]/15 border border-[#ff5a1f]/35 text-[#fdba74]">
             COSINE 0.94
           </span>
         </div>
 
-        {/* Interactive Animated Knowledge Graph SVG */}
-        <div className="relative z-10 my-4 flex-1 flex items-center justify-center">
-          <svg viewBox="0 0 340 150" className="w-full h-full max-h-[155px] overflow-visible">
-            {/* Connection Lines */}
-            <g stroke="#d8b982" strokeOpacity="0.28" strokeWidth="1">
-              <line x1="55" y1="38" x2="170" y2="75" />
-              <line x1="55" y1="112" x2="170" y2="75" />
-              <line x1="170" y1="75" x2="285" y2="38" />
-              <line x1="170" y1="75" x2="285" y2="112" />
-              <line x1="170" y1="75" x2="170" y2="18" stroke="#6de4d4" strokeOpacity="0.45" />
+        <div className="relative z-10 my-3 flex-1 flex items-center justify-center">
+          <svg viewBox="0 0 340 140" className="w-full h-full max-h-[140px] overflow-visible">
+            <g stroke="#38bdf8" strokeOpacity="0.32" strokeWidth="1">
+              <line x1="55" y1="34" x2="170" y2="70" />
+              <line x1="55" y1="106" x2="170" y2="70" />
             </g>
-            {/* Animated Signal Pulses */}
-            <circle r="3" fill="#6de4d4">
-              <animateMotion dur="2.8s" repeatCount="indefinite" path="M55,38 L170,75 L285,38" />
+            <g stroke="#ff5a1f" strokeOpacity="0.35" strokeWidth="1">
+              <line x1="170" y1="70" x2="285" y2="34" />
+              <line x1="170" y1="70" x2="285" y2="106" />
+            </g>
+            <circle r="3" fill="#38bdf8">
+              <animateMotion dur="2.6s" repeatCount="indefinite" path="M55,34 L170,70 L285,34" />
             </circle>
-            <circle r="3" fill="#f2dab0">
-              <animateMotion dur="3.4s" repeatCount="indefinite" path="M55,112 L170,75 L285,112" />
+            <circle r="3" fill="#ff5a1f">
+              <animateMotion dur="3.1s" repeatCount="indefinite" path="M55,106 L170,70 L285,106" />
             </circle>
-            {/* Central Gemini + pgvector Core */}
-            <circle cx="170" cy="75" r="26" fill="#0d0d13" stroke="#d8b982" strokeWidth="1.2" />
-            <circle cx="170" cy="75" r="34" fill="none" stroke="#6de4d4" strokeOpacity="0.3" strokeDasharray="3 4" />
-            <text x="170" y="73" textAnchor="middle" fill="#f4f0e8" fontSize="9" fontFamily="JetBrains Mono">
+            <circle cx="170" cy="70" r="25" fill="#0d1018" stroke="#ff5a1f" strokeWidth="1.2" />
+            <circle cx="170" cy="70" r="33" fill="none" stroke="#38bdf8" strokeOpacity="0.35" strokeDasharray="3 4" />
+            <text x="170" y="68" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="JetBrains Mono">
               GEMINI
             </text>
-            <text x="170" y="84" textAnchor="middle" fill="#6de4d4" fontSize="7" fontFamily="JetBrains Mono">
+            <text x="170" y="79" textAnchor="middle" fill="#38bdf8" fontSize="7" fontFamily="JetBrains Mono">
               PGVECTOR
             </text>
-            {/* Satellite Nodes */}
             {[
-              { x: 55, y: 38, label: 'CROSSREF' },
-              { x: 55, y: 112, label: 'SEMANTIC' },
-              { x: 285, y: 38, label: 'GAP AI' },
-              { x: 285, y: 112, label: 'DOCX/PDF' },
+              { x: 55, y: 34, label: 'CROSSREF' },
+              { x: 55, y: 106, label: 'SEMANTIC' },
+              { x: 285, y: 34, label: 'GAP AI' },
+              { x: 285, y: 106, label: 'DOCX/PDF' },
             ].map((node) => (
               <g key={node.label}>
                 <rect
@@ -79,14 +72,14 @@ const ProjectVisualPlate: React.FC<{ projectId: string }> = ({ projectId }) => {
                   width="72"
                   height="24"
                   rx="12"
-                  fill="#121218"
-                  stroke="rgba(244,240,232,0.16)"
+                  fill="#121521"
+                  stroke="rgba(255,255,255,0.14)"
                 />
                 <text
                   x={node.x}
                   y={node.y + 3}
                   textAnchor="middle"
-                  fill="#ded8cc"
+                  fill="#e2e8f0"
                   fontSize="7.5"
                   fontFamily="JetBrains Mono"
                 >
@@ -97,19 +90,18 @@ const ProjectVisualPlate: React.FC<{ projectId: string }> = ({ projectId }) => {
           </svg>
         </div>
 
-        {/* Footer Live Metrics */}
-        <div className="relative z-10 grid grid-cols-3 gap-2 pt-3 border-t border-[#f4f0e8]/[0.07] font-mono text-[10px]">
+        <div className="relative z-10 grid grid-cols-3 gap-2 pt-3 border-t border-white/[0.07] font-mono text-[10px]">
           <div>
-            <span className="text-[#615d56] block">INDEX</span>
-            <span className="text-[#f4f0e8]">10K+ PAPERS</span>
+            <span className="text-white/40 block">INDEX</span>
+            <span className="text-white">10K+ PAPERS</span>
           </div>
           <div>
-            <span className="text-[#615d56] block">STORAGE</span>
-            <span className="text-[#f2dab0]">POSTGRES + VEC</span>
+            <span className="text-white/40 block">STORE</span>
+            <span className="text-[#fdba74]">PGVECTOR</span>
           </div>
           <div className="text-right">
-            <span className="text-[#615d56] block">EXPORT</span>
-            <span className="text-[#6de4d4]">DOCX / PDF</span>
+            <span className="text-white/40 block">EXPORT</span>
+            <span className="text-[#38bdf8]">DOCX / PDF</span>
           </div>
         </div>
       </div>
@@ -118,61 +110,59 @@ const ProjectVisualPlate: React.FC<{ projectId: string }> = ({ projectId }) => {
 
   if (projectId === 'aysha-tower-arena') {
     return (
-      <div className="relative w-full h-full min-h-[260px] sm:min-h-[300px] rounded-2xl bg-[#08080c] border border-[#f4f0e8]/[0.08] overflow-hidden p-5 flex flex-col justify-between select-none">
-        <div className="absolute -top-12 -left-12 w-56 h-56 rounded-full bg-[#d8b982]/14 blur-[65px] pointer-events-none" />
-        <div className="absolute -bottom-10 -right-10 w-52 h-52 rounded-full bg-[#6de4d4]/10 blur-[60px] pointer-events-none" />
+      <div className="relative w-full min-h-[245px] rounded-2xl bg-[#0b0d14] border border-white/[0.08] overflow-hidden p-5 flex flex-col justify-between select-none">
+        <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-[#ff5a1f]/18 blur-[60px] pointer-events-none" />
+        <div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-[#38bdf8]/14 blur-[55px] pointer-events-none" />
 
         <div className="relative z-10 flex items-center justify-between text-[10px] font-mono tracking-[0.16em] uppercase">
-          <span className="flex items-center gap-1.5 text-[#f2dab0]">
-            <Radio className="w-3.5 h-3.5 text-[#6de4d4] animate-pulse" />
+          <span className="flex items-center gap-1.5 text-[#fdba74]">
+            <Radio className="w-3.5 h-3.5 text-[#ff5a1f] animate-pulse" />
             WEBSOCKET LIVE ARENA
           </span>
-          <span className="px-2 py-0.5 rounded bg-[#d8b982]/15 border border-[#d8b982]/30 text-[#f2dab0]">
-            LATENCY &lt; 80MS
+          <span className="px-2 py-0.5 rounded bg-[#38bdf8]/15 border border-[#38bdf8]/30 text-[#bae6fd]">
+            &lt; 80MS SYNC
           </span>
         </div>
 
-        {/* Live Match Broadcast HUD */}
-        <div className="relative z-10 my-4 space-y-3">
-          <div className="p-4 rounded-xl bg-[#111117]/90 border border-[#d8b982]/25 flex items-center justify-between">
-            <div className="text-left">
-              <div className="font-mono text-[9px] text-[#9c978d] uppercase">HOME SEED #01</div>
-              <div className="font-display font-bold text-base text-[#f4f0e8] tracking-wide">SAKIB XI</div>
+        <div className="relative z-10 my-3 space-y-2.5">
+          <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+            <div>
+              <div className="font-mono text-[9px] text-white/45 uppercase">SEED #01</div>
+              <div className="font-display font-bold text-sm text-white">SAKIB XI</div>
             </div>
-            <div className="px-4 py-1.5 rounded-lg bg-[#060607] border border-[#f4f0e8]/10 font-serif text-3xl text-[#f2dab0] tabular-nums">
-              3 <span className="text-[#615d56] text-xl mx-1">:</span> 1
+            <div className="px-3.5 py-1 rounded-lg bg-[#09090d] border border-[#ff5a1f]/30 font-mono font-bold text-2xl text-white">
+              3 <span className="text-[#ff5a1f] mx-0.5">:</span> 1
             </div>
             <div className="text-right">
-              <div className="font-mono text-[9px] text-[#9c978d] uppercase">AWAY SEED #02</div>
-              <div className="font-display font-bold text-base text-[#f4f0e8] tracking-wide">ARENA FC</div>
+              <div className="font-mono text-[9px] text-white/45 uppercase">SEED #02</div>
+              <div className="font-display font-bold text-sm text-white">ARENA FC</div>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 text-center font-mono text-[10px]">
-            <div className="p-2.5 rounded-xl bg-[#101015] border border-[#f4f0e8]/[0.06]">
-              <div className="text-[#615d56]">DRAFT</div>
-              <div className="text-[#f4f0e8] mt-0.5">21-MAN SQUAD</div>
+          <div className="grid grid-cols-3 gap-2 text-center font-mono text-[9px]">
+            <div className="p-2 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+              <div className="text-white/40">DRAFT</div>
+              <div className="text-white mt-0.5">21-MAN</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#101015] border border-[#f4f0e8]/[0.06]">
-              <div className="text-[#615d56]">ENGINE</div>
-              <div className="text-[#6de4d4] mt-0.5">LOTTERY WHEEL</div>
+            <div className="p-2 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+              <div className="text-white/40">WHEEL</div>
+              <div className="text-[#38bdf8] mt-0.5">LOTTERY</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#101015] border border-[#f4f0e8]/[0.06]">
-              <div className="text-[#615d56]">ANALYTICS</div>
-              <div className="text-[#f2dab0] mt-0.5">H2H MATRIX</div>
+            <div className="p-2 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+              <div className="text-white/40">STATS</div>
+              <div className="text-[#fdba74] mt-0.5">H2H MATRIX</div>
             </div>
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between pt-3 border-t border-[#f4f0e8]/[0.07] font-mono text-[10px] text-[#9c978d]">
+        <div className="relative z-10 flex items-center justify-between pt-3 border-t border-white/[0.07] font-mono text-[10px] text-white/55">
           <span>SUPABASE REALTIME</span>
-          <span className="text-[#6de4d4]">EA FC 25 LEAGUE HUB</span>
+          <span className="text-[#38bdf8]">EA FC 25 HUB</span>
         </div>
       </div>
     );
   }
 
-  // Personal Habit Tracker — Offline-first PWA Canvas Heatmap Plate
   const cells = [
     1, 2, 3, 2, 4, 3, 2, 4, 4, 3, 1, 3, 4, 4,
     2, 3, 4, 4, 3, 2, 4, 3, 4, 4, 3, 2, 4, 3,
@@ -181,46 +171,42 @@ const ProjectVisualPlate: React.FC<{ projectId: string }> = ({ projectId }) => {
   ];
   const tone = (lvl: number) =>
     lvl === 4
-      ? 'bg-[#d8b982]'
+      ? 'bg-[#ff5a1f]'
       : lvl === 3
-      ? 'bg-[#6de4d4]/75'
+      ? 'bg-[#38bdf8]/80'
       : lvl === 2
-      ? 'bg-[#d8b982]/35'
-      : 'bg-[#f4f0e8]/[0.08]';
+      ? 'bg-[#fb923c]/40'
+      : 'bg-white/[0.07]';
 
   return (
-    <div className="relative w-full h-full min-h-[260px] sm:min-h-[300px] rounded-2xl bg-[#08080c] border border-[#f4f0e8]/[0.08] overflow-hidden p-5 flex flex-col justify-between select-none">
-      <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-64 h-44 rounded-full bg-[#d8b982]/12 blur-[60px] pointer-events-none" />
+    <div className="relative w-full min-h-[245px] rounded-2xl bg-[#0b0d14] border border-white/[0.08] overflow-hidden p-5 flex flex-col justify-between select-none">
+      <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-56 h-36 rounded-full bg-[#38bdf8]/14 blur-[55px] pointer-events-none" />
 
       <div className="relative z-10 flex items-center justify-between text-[10px] font-mono tracking-[0.16em] uppercase">
-        <span className="flex items-center gap-1.5 text-[#6de4d4]">
+        <span className="flex items-center gap-1.5 text-[#38bdf8]">
           <Activity className="w-3.5 h-3.5" />
-          OFFLINE-FIRST PWA SYNC
+          OFFLINE-FIRST PWA
         </span>
-        <span className="px-2 py-0.5 rounded bg-[#6de4d4]/10 border border-[#6de4d4]/25 text-[#6de4d4]">
+        <span className="px-2 py-0.5 rounded bg-[#ff5a1f]/15 border border-[#ff5a1f]/35 text-[#fdba74]">
           STREAK 42D
         </span>
       </div>
 
-      {/* Canvas-inspired Streak Heatmap */}
-      <div className="relative z-10 my-4 p-4 rounded-xl bg-[#101016]/90 border border-[#f4f0e8]/[0.07]">
-        <div className="flex items-center justify-between text-[9px] font-mono text-[#9c978d] mb-3 uppercase tracking-widest">
-          <span>CHRONICLE CONSISTENCY HEATMAP</span>
-          <span className="text-[#f2dab0]">96.4% SYNCED</span>
+      <div className="relative z-10 my-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+        <div className="flex items-center justify-between text-[9px] font-mono text-white/50 mb-2.5 uppercase tracking-widest">
+          <span>CANVAS STREAK HEATMAP</span>
+          <span className="text-[#38bdf8]">96.4% SYNCED</span>
         </div>
-        <div className="grid grid-cols-14 gap-1.5">
+        <div className="grid grid-cols-14 gap-1">
           {cells.map((lvl, idx) => (
-            <div
-              key={idx}
-              className={`aspect-square rounded-[3px] ${tone(lvl)} transition-transform hover:scale-125`}
-            />
+            <div key={idx} className={`aspect-square rounded-[3px] ${tone(lvl)}`} />
           ))}
         </div>
       </div>
 
-      <div className="relative z-10 flex items-center justify-between pt-3 border-t border-[#f4f0e8]/[0.07] font-mono text-[10px] text-[#9c978d]">
-        <span>LOCAL ↔ FIRESTORE MERGE</span>
-        <span className="text-[#f2dab0]">CSV EXPORT + IOS SAFE</span>
+      <div className="relative z-10 flex items-center justify-between pt-3 border-t border-white/[0.07] font-mono text-[10px] text-white/55">
+        <span>LOCAL ↔ FIRESTORE</span>
+        <span className="text-[#fdba74]">CSV + IOS SAFE</span>
       </div>
     </div>
   );
@@ -232,162 +218,137 @@ const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="w-full py-28 sm:py-36 px-5 md:px-10 max-w-[1440px] mx-auto border-t border-[#f4f0e8]/[0.08] relative z-10"
+      className="w-full py-28 sm:py-36 px-5 md:px-10 max-w-[1380px] mx-auto relative z-10"
     >
-      {/* Editorial Exhibition Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-16 border-b border-[#f4f0e8]/[0.08]">
+      {/* Dual-Tone Ambient Section Blooms */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-16 -left-24 w-[420px] h-[420px] rounded-full bg-[#1d4ed8]/12 blur-[140px] -z-10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 -right-24 w-[420px] h-[420px] rounded-full bg-[#ff5a1f]/10 blur-[140px] -z-10"
+      />
+
+      {/* Section Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-white/[0.08]">
         <div>
-          <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#d8b982] mb-3">
-            02 // SELECTED WORKS EXHIBITION
+          <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#fb923c] mb-3">
+            01 // SELECTED WORK
           </p>
-          <h2 className="font-serif text-[clamp(2.6rem,5.5vw,4.8rem)] leading-[0.95] tracking-[-0.03em] text-[#f4f0e8]">
-            Shipped Production <span className="italic text-[#d8b982]">Masterpieces.</span>
+          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em] text-white">
+            Featured <span className="text-gradient-dual">Case Studies.</span>
           </h2>
         </div>
-        <p className="font-sans text-sm text-[#9c978d] max-w-sm">
-          Three live, architected software systems — click any exhibition plate to open its complete
-          engineering blueprint.
+        <p className="text-sm text-white/60 max-w-md leading-relaxed">
+          Production-grade web platforms &amp; AI systems built from scratch — click any card to
+          explore its architecture blueprint or launch the live deployment.
         </p>
       </div>
 
-      {/* Exhibition Plates */}
-      <div className="space-y-12">
-        {PROJECTS_DATA.map((project, index) => {
-          const num = `0${index + 1}`;
-          const reverseLayout = index % 2 === 1;
+      {/* Modern Glass-Morphism Case Study Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {PROJECTS_DATA.map((project, index) => (
+          <motion.article
+            key={project.id}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-30px' }}
+            transition={{ duration: 0.65, delay: index * 0.08, ease: cinemaEase }}
+            className="scrolly-glass rounded-3xl p-6 flex flex-col justify-between group relative overflow-hidden"
+          >
+            {/* Top Subtle Highlight Line */}
+            <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-[#38bdf8]/40 group-hover:via-[#ff5a1f]/70 to-transparent transition-colors" />
 
-          return (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-20px' }}
-              transition={{ duration: 0.6, delay: index * 0.05, ease: atelierEase }}
-              className="atelier-panel rounded-[32px] p-6 sm:p-10 lg:p-12 relative overflow-hidden group"
-            >
-              {/* Subtle top champagne accent shimmer */}
-              <div className="absolute top-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-[#d8b982]/45 to-transparent opacity-60" />
-
-              {/* Plate Meta Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-[#f4f0e8]/[0.07]">
-                <div className="flex items-center gap-3">
-                  <span className="font-serif italic text-2xl text-[#d8b982] leading-none">{num}</span>
-                  <span className="w-6 h-px bg-[#d8b982]/40" />
-                  <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#9c978d]">
-                    {project.type}
-                  </span>
-                </div>
+            <div>
+              {/* Card Header */}
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <span className="font-mono text-[11px] tracking-[0.18em] text-[#38bdf8]">
+                  0{index + 1}
+                </span>
                 {project.badge && (
-                  <span className="px-3 py-1 rounded-full bg-[#d8b982]/10 border border-[#d8b982]/30 text-[10px] font-mono tracking-[0.16em] uppercase text-[#f2dab0]">
+                  <span className="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[10px] tracking-wider uppercase text-white/75">
                     {project.badge}
                   </span>
                 )}
               </div>
 
-              {/* Asymmetric Exhibition Split */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                {/* Visual Telemetry Plate (5 cols) */}
-                <div
-                  className={`lg:col-span-5 ${reverseLayout ? 'lg:order-2' : 'lg:order-1'}`}
-                  data-cursor="BLUEPRINT"
+              {/* Interactive Visual Plate */}
+              <div
+                onClick={() => {
+                  audioEngine.playClick();
+                  setSelectedProject(project);
+                }}
+                className="cursor-pointer mb-6 transition-transform duration-500 group-hover:-translate-y-1"
+              >
+                <ProjectVisualPlate projectId={project.id} />
+              </div>
+
+              {/* Title & Summary */}
+              <h3 className="font-display font-bold text-2xl text-white tracking-[-0.025em] mb-1.5 group-hover:text-[#fdba74] transition-colors">
+                {project.title}
+              </h3>
+              <p className="text-xs font-medium text-[#38bdf8] mb-3">{project.tagline}</p>
+              <p className="text-sm text-white/65 leading-relaxed mb-5 line-clamp-3">
+                {project.description[0]}
+              </p>
+
+              {/* Tech Stack Chips */}
+              <div className="flex flex-wrap gap-1.5 mb-6">
+                {project.techStack.slice(0, 6).map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] font-mono text-[10px] text-white/70"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom Actions */}
+            <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => audioEngine.playClick()}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#09090d] hover:bg-[#ff5a1f] hover:text-white text-xs font-semibold transition-all"
+                >
+                  <span>Live App</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              )}
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
                   onClick={() => {
                     audioEngine.playClick();
                     setSelectedProject(project);
                   }}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/[0.05] border border-white/10 hover:border-[#38bdf8]/50 text-xs font-medium text-white/80 hover:text-white transition-all"
                 >
-                  <div className="cursor-pointer transition-transform duration-500 group-hover:-translate-y-1">
-                    <ProjectVisualPlate projectId={project.id} />
-                  </div>
-                </div>
-
-                {/* Editorial Details (7 cols) */}
-                <div className={`lg:col-span-7 flex flex-col items-start ${reverseLayout ? 'lg:order-1' : 'lg:order-2'}`}>
-                  <h3 className="font-serif text-3xl sm:text-5xl text-[#f4f0e8] tracking-[-0.025em] leading-[1.02] mb-3 group-hover:text-[#f2dab0] transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className="font-sans text-base sm:text-lg text-[#d8b982] font-medium mb-5">
-                    {project.tagline}
-                  </p>
-
-                  <p className="font-sans text-sm sm:text-[15px] text-[#a59f94] leading-[1.75] mb-6">
-                    {project.description[0]} {project.description[1]}
-                  </p>
-
-                  {/* Top 3 Highlights */}
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-7 w-full">
-                    {project.keyHighlights.slice(0, 4).map((hl, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-2.5 text-xs text-[#cfc9bd] bg-[#0b0b0f]/80 border border-[#f4f0e8]/[0.06] rounded-xl px-3.5 py-2.5"
-                      >
-                        <Sparkles className="w-3.5 h-3.5 text-[#6de4d4] mt-0.5 flex-shrink-0" />
-                        <span>{hl}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Stack Pills */}
-                  <div className="flex flex-wrap gap-1.5 mb-8">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-full bg-[#14141a] border border-[#f4f0e8]/[0.08] font-mono text-[10px] tracking-wider text-[#b7b1a6]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Action Row */}
-                  <div className="flex flex-wrap items-center gap-3">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={() => audioEngine.playClick()}
-                        data-cursor="LIVE ↗"
-                        className="btn-gold-solid group/btn"
-                      >
-                        <span>Launch Live App</span>
-                        <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                      </a>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        audioEngine.playClick();
-                        setSelectedProject(project);
-                      }}
-                      data-cursor="INSPECT"
-                      className="btn-atelier-ghost"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5 text-[#d8b982]" />
-                      <span>Architecture Blueprint</span>
-                    </button>
-
-                    <a
-                      href="https://github.com/sakibmohammad9994-design"
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() => audioEngine.playClick()}
-                      data-cursor="CODE ↗"
-                      className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-mono uppercase tracking-wider text-[#9c978d] hover:text-[#f4f0e8] transition-colors"
-                    >
-                      <Github className="w-4 h-4" />
-                      <span>Source</span>
-                    </a>
-                  </div>
-                </div>
+                  <Maximize2 className="w-3.5 h-3.5 text-[#38bdf8]" />
+                  <span>Blueprint</span>
+                </button>
+                <a
+                  href="https://github.com/sakibmohammad9994-design"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Inspect GitHub source"
+                  className="w-8 h-8 rounded-full bg-white/[0.05] border border-white/10 hover:border-white/30 flex items-center justify-center text-white/70 hover:text-white transition-colors"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                </a>
               </div>
-            </motion.article>
-          );
-        })}
+            </div>
+          </motion.article>
+        ))}
       </div>
 
-      {/* Full-Screen Glass Case-Study Blueprint Modal */}
+      {/* Architecture Blueprint Glass Modal */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -395,7 +356,7 @@ const ProjectsSection: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[9600] bg-black/82 backdrop-blur-xl flex items-center justify-center px-4 sm:px-8 py-12"
+            className="fixed inset-0 z-[9600] bg-black/80 backdrop-blur-xl flex items-center justify-center px-4 sm:px-8 py-12"
           >
             <motion.div
               role="dialog"
@@ -404,25 +365,25 @@ const ProjectsSection: React.FC = () => {
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.97 }}
-              transition={{ duration: 0.32, ease: atelierEase }}
+              transition={{ duration: 0.3, ease: cinemaEase }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl max-h-[82vh] overflow-y-auto rounded-[32px] bg-[#0c0c10] border border-[#d8b982]/35 p-6 sm:p-10 shadow-[0_40px_120px_rgba(0,0,0,0.9)]"
+              className="w-full max-w-3xl max-h-[82vh] overflow-y-auto rounded-3xl bg-[#0c0e16]/95 border border-white/15 p-6 sm:p-10 shadow-[0_40px_120px_rgba(0,0,0,0.9)]"
             >
-              <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#f4f0e8]/[0.08]">
+              <div className="flex items-start justify-between gap-4 pb-6 border-b border-white/10">
                 <div>
-                  <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#d8b982] mb-2">
+                  <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#fb923c] mb-2">
                     ARCHITECTURE BLUEPRINT // {selectedProject.badge || 'SYSTEM'}
                   </p>
-                  <h3 className="font-serif text-3xl sm:text-5xl text-[#f4f0e8] leading-none">
+                  <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-white">
                     {selectedProject.title}
                   </h3>
-                  <p className="text-sm text-[#9c978d] mt-2">{selectedProject.tagline}</p>
+                  <p className="text-sm text-[#38bdf8] mt-1">{selectedProject.tagline}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="p-2 rounded-full bg-[#15151b] border border-[#f4f0e8]/10 text-[#9c978d] hover:text-[#f4f0e8]"
                   aria-label="Close blueprint modal"
+                  className="p-2 rounded-full bg-white/[0.06] border border-white/10 text-white/70 hover:text-white"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -430,10 +391,10 @@ const ProjectsSection: React.FC = () => {
 
               <div className="py-6 space-y-6">
                 <div>
-                  <h4 className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#9c978d] mb-3">
+                  <h4 className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/50 mb-3">
                     ENGINEERING OVERVIEW
                   </h4>
-                  <div className="space-y-2.5 text-sm text-[#cfc9bd] leading-relaxed">
+                  <div className="space-y-2.5 text-sm text-white/75 leading-relaxed">
                     {selectedProject.description.map((para, idx) => (
                       <p key={idx}>{para}</p>
                     ))}
@@ -442,7 +403,7 @@ const ProjectsSection: React.FC = () => {
 
                 {selectedProject.architectureDiagram && selectedProject.architectureDiagram.length > 0 && (
                   <div>
-                    <h4 className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#6de4d4] mb-3 flex items-center gap-2">
+                    <h4 className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#38bdf8] mb-3 flex items-center gap-2">
                       <Layers className="w-3.5 h-3.5" />
                       SYSTEM PIPELINE LAYERS
                     </h4>
@@ -450,10 +411,10 @@ const ProjectsSection: React.FC = () => {
                       {selectedProject.architectureDiagram.map((layer, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#131319] border border-[#f4f0e8]/[0.08] font-mono text-xs text-[#f4f0e8]"
+                          className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] font-mono text-xs text-white"
                         >
                           <span>{layer}</span>
-                          <span className="text-[10px] text-[#d8b982]">LAYER 0{idx + 1}</span>
+                          <span className="text-[10px] text-[#fb923c]">LAYER 0{idx + 1}</span>
                         </div>
                       ))}
                     </div>
@@ -461,13 +422,14 @@ const ProjectsSection: React.FC = () => {
                 )}
 
                 <div>
-                  <h4 className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#d8b982] mb-3">
+                  <h4 className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#fb923c] mb-3 flex items-center gap-2">
+                    <Sparkles className="w-3.5 h-3.5" />
                     KEY ACHIEVEMENTS &amp; CAPABILITIES
                   </h4>
                   <ul className="space-y-2">
                     {selectedProject.keyHighlights.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm text-[#cfc9bd]">
-                        <CheckCircle2 className="w-4 h-4 text-[#6de4d4] mt-0.5 flex-shrink-0" />
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-white/80">
+                        <CheckCircle2 className="w-4 h-4 text-[#38bdf8] mt-0.5 flex-shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -475,12 +437,12 @@ const ProjectsSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-[#f4f0e8]/[0.08] flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap gap-1.5">
                   {selectedProject.techStack.map((t) => (
                     <span
                       key={t}
-                      className="px-2.5 py-1 rounded-full bg-[#15151b] border border-[#f4f0e8]/[0.08] font-mono text-[10px] text-[#9c978d]"
+                      className="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[10px] text-white/70"
                     >
                       {t}
                     </span>
@@ -491,9 +453,9 @@ const ProjectsSection: React.FC = () => {
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-gold-solid"
+                    className="btn-cinema-ember"
                   >
-                    <span>Open Live Deployment</span>
+                    <span>Launch Live App</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 )}

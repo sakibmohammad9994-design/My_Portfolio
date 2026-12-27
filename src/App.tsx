@@ -1,23 +1,16 @@
-import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
-import CinematicPreloader from './components/CinematicPreloader';
-import MagneticCursor from './components/MagneticCursor';
+import React, { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
-import AtelierCommandPalette from './components/AtelierCommandPalette';
-import SakibAIConcierge from './components/SakibAIConcierge';
-import KineticMarquee from './components/KineticMarquee';
-import HeroSection from './components/sections/HeroSection';
-import AboutSection from './components/sections/AboutSection';
+import ScrollyCanvas from './components/ScrollyCanvas';
 import ProjectsSection from './components/sections/ProjectsSection';
 import ResearchAndSkillsSection from './components/sections/ResearchAndSkillsSection';
 import LedgerSection from './components/sections/LedgerSection';
 import ContactSection from './components/sections/ContactSection';
 import Footer from './components/Footer';
+import AtelierCommandPalette from './components/AtelierCommandPalette';
+import SakibAIConcierge from './components/SakibAIConcierge';
 import { audioEngine } from './utils/audioEngine';
 
-const WebGLShaderCanvas = lazy(() => import('./components/WebGLShaderCanvas'));
-
 function App() {
-  const [preloaderDone, setPreloaderDone] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
@@ -27,7 +20,6 @@ function App() {
     setAudioEnabled(next);
   }, []);
 
-  // Global Cmd/Ctrl+K shortcut for Atelier Command Palette
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -41,19 +33,8 @@ function App() {
   }, []);
 
   return (
-    <div className="bg-[#060607] min-h-screen text-[#f4f0e8] font-sans overflow-x-hidden relative">
-      {/* Split-Curtain Luxury Preloader */}
-      {!preloaderDone && <CinematicPreloader onComplete={() => setPreloaderDone(true)} />}
-
-      {/* Custom Contextual Magnetic Cursor (Desktop Fine Pointer) */}
-      <MagneticCursor />
-
-      {/* Real-Time Three.js Custom GLSL Liquid Obsidian & Champagne Sculpture */}
-      <Suspense fallback={null}>
-        <WebGLShaderCanvas />
-      </Suspense>
-
-      {/* Editorial Masthead + Floating Spatial Glass Dock */}
+    <div className="bg-[#09090d] min-h-screen text-[#f5f7fa] font-sans overflow-x-clip relative">
+      {/* Minimal Floating Top Glass Navbar */}
       <Navbar
         onOpenCommand={() => setCommandOpen(true)}
         onOpenAI={() => setAiOpen((prev) => !prev)}
@@ -61,18 +42,20 @@ function App() {
         onToggleAudio={handleToggleAudio}
       />
 
-      {/* Main Architectural Narrative Flow */}
-      <main className="relative z-10 flex flex-col items-center">
-        <HeroSection onOpenAI={() => setAiOpen(true)} />
-        <KineticMarquee />
-        <AboutSection />
-        <ProjectsSection />
-        <ResearchAndSkillsSection />
-        <LedgerSection />
-        <ContactSection />
+      {/* Core Scrollytelling Architecture: 500vh Sticky 60fps HTML5 Canvas + Parallax Overlays */}
+      <main className="relative z-10 w-full">
+        <ScrollyCanvas onOpenAI={() => setAiOpen(true)} />
+
+        {/* Seamless Post-Scroll Glassmorphic Showcase */}
+        <div className="relative bg-[#09090d] z-20">
+          <ProjectsSection />
+          <ResearchAndSkillsSection />
+          <LedgerSection />
+          <ContactSection />
+        </div>
       </main>
 
-      {/* Monumental Kinetic Sign-off */}
+      {/* Dual-Tone Monumental Footer */}
       <Footer />
 
       {/* ⌘K Command Palette */}
@@ -84,7 +67,7 @@ function App() {
         onToggleAudio={handleToggleAudio}
       />
 
-      {/* Interactive Orbital AI Concierge — Aether */}
+      {/* Floating Aether AI Concierge */}
       <SakibAIConcierge open={aiOpen} onToggle={() => setAiOpen((prev) => !prev)} />
     </div>
   );
