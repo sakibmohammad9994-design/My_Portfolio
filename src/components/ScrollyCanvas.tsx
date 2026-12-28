@@ -176,7 +176,7 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
         >
           {/* Frame 01: Looking heroically upward (0% scroll) */}
           <img
-            src={`${base}sequence/hd_01.webp`}
+            src={`${base}sequence/hd_01.webp?v=2`}
             alt="Abdullah Al Sakib cinematic portrait looking upward"
             decoding="async"
             fetchPriority="high"
@@ -186,7 +186,7 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
           {/* Frame 02: Crisp mid-turn (~38% scroll) */}
           <img
             ref={img2Ref}
-            src={`${base}sequence/hd_02.webp`}
+            src={`${base}sequence/hd_02.webp?v=2`}
             alt=""
             aria-hidden="true"
             decoding="async"
@@ -197,7 +197,7 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
           {/* Frame 03: Locking direct eye contact straight into camera (~68%–100% scroll) */}
           <img
             ref={img3Ref}
-            src={`${base}sequence/hd_03.webp`}
+            src={`${base}sequence/hd_03.webp?v=2`}
             alt=""
             aria-hidden="true"
             decoding="async"
@@ -206,13 +206,13 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
           />
         </div>
 
-        {/* Static Zero-Cost CSS Vignette & Seamless Bottom Blend into #09090d */}
+        {/* Static Zero-Cost CSS Vignette (wide clear center so face stays bright & fair) & Seamless Bottom Blend */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 75% 70% at 50% 42%, transparent 32%, rgba(9, 9, 13, 0.56) 100%)',
+              'radial-gradient(ellipse 80% 75% at 50% 40%, transparent 48%, rgba(9, 9, 13, 0.48) 100%)',
           }}
         />
         <div
