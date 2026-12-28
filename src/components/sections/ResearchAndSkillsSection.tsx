@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { RESEARCH_TOPICS, SKILLS_DATA } from '../../data/portfolioData';
 import { audioEngine } from '../../utils/audioEngine';
+import MagneticPhrase from '../MagneticText';
 
 const researchIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   DatabaseZap,
@@ -47,13 +48,9 @@ const ResearchAndSkillsSection: React.FC = () => {
           <p className="font-mono text-[11px] tracking-[0.26em] uppercase eyebrow-sapphire mb-3">
             02 // APPLIED AI LAB &amp; TECH STACK
           </p>
-          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em]">
-            <span className="living-aura living-aura--white">
-              <span className="living-text glow-white-text">Intelligence</span>
-            </span>{' '}
-            <span className="living-aura living-aura--ember">
-              <span className="living-text text-gradient-ember">&amp; Architecture.</span>
-            </span>
+          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em] flex flex-wrap items-baseline gap-x-3">
+            <MagneticPhrase text="Intelligence" tone="white" strength={11} />
+            <MagneticPhrase text="& Architecture." tone="ember" strength={11} />
           </h2>
         </div>
         <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-white/55 md:text-right">
@@ -111,9 +108,7 @@ const ResearchAndSkillsSection: React.FC = () => {
             TECHNICAL ARSENAL
           </p>
           <h3 className="font-display font-extrabold text-2xl sm:text-4xl tracking-[-0.025em]">
-            <span className="living-aura living-aura--white">
-              <span className="living-text glow-white-text">Full-Stack &amp; AI Matrix</span>
-            </span>
+            <MagneticPhrase text="Full-Stack & AI Matrix" tone="white" strength={10} />
           </h3>
         </div>
 

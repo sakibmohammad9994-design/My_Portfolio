@@ -3,6 +3,7 @@ import { ArrowDown, ArrowDownRight, Copy, Check, Mail, Sparkles } from 'lucide-r
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { audioEngine } from '../utils/audioEngine';
 import { scrollToId } from '../utils/scroll';
+import MagneticPhrase from './MagneticText';
 
 interface ScrollyCanvasProps {
   onOpenAI: () => void;
@@ -277,16 +278,12 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
               <span>AVAILABLE FOR 2026 · FULL-STACK &amp; AI</span>
             </div>
 
-            <h1 className="font-display font-extrabold text-[clamp(2.4rem,7vw,6rem)] leading-[0.95] tracking-[-0.04em]">
-              <span className="living-aura living-aura--white">
-                <span className="living-text glow-white-text">Abdullah Al</span>
-              </span>{' '}
-              <span className="living-aura living-aura--dual">
-                <span className="living-text text-gradient-dual">Sakib.</span>
-              </span>
+            <h1 className="font-display font-extrabold text-[clamp(2.4rem,7vw,6rem)] leading-[0.95] tracking-[-0.04em] flex flex-wrap items-baseline justify-center gap-x-3 sm:gap-x-4">
+              <MagneticPhrase text="Abdullah Al" tone="white" strength={12} />
+              <MagneticPhrase text="Sakib." tone="dual" strength={12} />
             </h1>
 
-            <p className="mt-3 text-sm sm:text-lg md:text-xl font-medium text-white/90 tracking-[-0.01em] max-w-xl glow-white-soft">
+            <p className="mt-3 text-sm sm:text-lg md:text-xl font-medium text-white/85 tracking-[-0.01em] max-w-xl drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
               Creative Developer &amp; Applied AI Systems Engineer.
             </p>
 
@@ -297,7 +294,7 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
                   audioEngine.playClick();
                   jumpToBeat(0.38);
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.1] hover:bg-white/[0.18] border border-white/25 text-[11px] font-mono tracking-[0.2em] uppercase glow-white-soft transition-all active:scale-95 shadow-[0_0_20px_rgba(255,255,255,0.12)]"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.1] hover:bg-white/[0.18] border border-white/25 text-[11px] font-mono tracking-[0.2em] uppercase text-white transition-all active:scale-95"
               >
                 <span>Scroll Story</span>
                 <ArrowDown className="w-3.5 h-3.5 text-[#ff6a2b] animate-bounce" />
@@ -309,7 +306,7 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
                   audioEngine.playClick();
                   scrollToId('projects');
                 }}
-                className="flame-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#ff6a2b] to-[#ea580c] hover:brightness-110 text-[11px] font-mono font-semibold tracking-[0.16em] uppercase text-white transition-all shadow-[0_0_24px_rgba(255,90,31,0.55)] active:scale-95"
+                className="flame-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#ff6a2b] to-[#ea580c] hover:brightness-110 text-[11px] font-mono font-semibold tracking-[0.16em] uppercase text-white transition-all active:scale-95"
               >
                 <span>View Projects</span>
                 <ArrowDownRight className="w-3.5 h-3.5" />
@@ -325,17 +322,12 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
           >
             <div className="max-w-md sm:max-w-lg rounded-3xl sm:rounded-none bg-[#09090d]/80 sm:bg-transparent p-6 sm:p-0 border border-white/10 sm:border-none">
               <p className="font-mono text-[11px] tracking-[0.24em] uppercase eyebrow-ember mb-3 flex items-center gap-2">
-                <span className="w-5 h-px bg-[#ff6a2b] shadow-[0_0_10px_#ff5a1f]" />
+                <span className="w-5 h-px bg-[#ff6a2b]" />
                 <span>01 // DIGITAL CRAFT</span>
               </p>
-              <h2 className="font-display font-extrabold text-[clamp(2.2rem,5.2vw,4.5rem)] leading-[0.98] tracking-[-0.035em]">
-                <span className="living-aura living-aura--white">
-                  <span className="living-text glow-white-text">I build digital</span>
-                </span>
-                <br />
-                <span className="living-aura living-aura--ember">
-                  <span className="living-text text-gradient-ember">experiences.</span>
-                </span>
+              <h2 className="font-display font-extrabold text-[clamp(2.2rem,5.2vw,4.5rem)] leading-[0.98] tracking-[-0.035em] flex flex-col items-start">
+                <MagneticPhrase text="I build digital" tone="white" strength={12} />
+                <MagneticPhrase text="experiences." tone="ember" strength={12} />
               </h2>
               <p className="mt-4 text-sm sm:text-base text-white/85 leading-relaxed max-w-sm drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
                 High-velocity React 19 interfaces, sub-100ms WebSocket arenas, and offline-first web
@@ -347,7 +339,7 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
                   audioEngine.playClick();
                   scrollToId('projects');
                 }}
-                className="flame-pill mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#09090d]/85 border border-[#ff6a2b]/60 hover:bg-[#ff5a1f] text-xs font-mono uppercase tracking-wider glow-white-soft transition-all active:scale-95"
+                className="flame-pill mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#09090d]/85 border border-[#ff6a2b]/60 hover:bg-[#ff5a1f] text-xs font-mono uppercase tracking-wider text-white transition-all active:scale-95"
               >
                 <span>See Live Apps</span>
                 <ArrowDownRight className="w-3.5 h-3.5" />
@@ -364,16 +356,11 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
             <div className="max-w-md sm:max-w-lg text-left sm:text-right rounded-3xl sm:rounded-none bg-[#09090d]/80 sm:bg-transparent p-6 sm:p-0 border border-white/10 sm:border-none">
               <p className="font-mono text-[11px] tracking-[0.24em] uppercase eyebrow-sapphire mb-3 flex items-center sm:justify-end gap-2">
                 <span>02 // APPLIED INTELLIGENCE</span>
-                <span className="w-5 h-px bg-[#38bdf8] shadow-[0_0_10px_#38bdf8]" />
+                <span className="w-5 h-px bg-[#38bdf8]" />
               </p>
-              <h2 className="font-display font-extrabold text-[clamp(2.2rem,5.2vw,4.5rem)] leading-[0.98] tracking-[-0.035em]">
-                <span className="living-aura living-aura--white">
-                  <span className="living-text glow-white-text">Bridging design</span>
-                </span>
-                <br />
-                <span className="living-aura living-aura--sapphire">
-                  <span className="living-text text-gradient-sapphire">and engineering.</span>
-                </span>
+              <h2 className="font-display font-extrabold text-[clamp(2.2rem,5.2vw,4.5rem)] leading-[0.98] tracking-[-0.035em] flex flex-col items-start sm:items-end">
+                <MagneticPhrase text="Bridging design" tone="white" strength={12} />
+                <MagneticPhrase text="and engineering." tone="sapphire" strength={12} />
               </h2>
               <p className="mt-4 text-sm sm:text-base text-white/85 leading-relaxed max-w-sm sm:ml-auto drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
                 Google Gemini RAG architectures, PostgreSQL + pgvector semantic retrieval, and clean
@@ -385,7 +372,7 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
                   audioEngine.playClick();
                   scrollToId('research');
                 }}
-                className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#09090d]/85 border border-[#38bdf8]/60 hover:bg-[#38bdf8] hover:text-[#09090d] text-xs font-mono uppercase tracking-wider text-[#bae6fd] shadow-[0_0_22px_rgba(56,189,248,0.35)] transition-all active:scale-95"
+                className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#09090d]/85 border border-[#38bdf8]/60 hover:bg-[#38bdf8] hover:text-[#09090d] text-xs font-mono uppercase tracking-wider text-[#bae6fd] transition-all active:scale-95"
               >
                 <span>Explore AI Stack</span>
                 <ArrowDownRight className="w-3.5 h-3.5" />
@@ -399,18 +386,14 @@ const ScrollyCanvas: React.FC<ScrollyCanvasProps> = ({ onOpenAI }) => {
             style={{ opacity: 0, visibility: 'hidden', pointerEvents: 'none' }}
             className="absolute inset-0 flex flex-col items-center justify-end pb-12 sm:pb-16 px-5 text-center will-change-[transform,opacity]"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#09090d]/85 border border-white/20 font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase eyebrow-ember mb-4 shadow-[0_0_20px_rgba(255,90,31,0.22)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] shadow-[0_0_8px_#38bdf8] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#09090d]/85 border border-white/20 font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase eyebrow-ember mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse" />
               <span>03 // READY TO SHIP</span>
             </div>
 
-            <h2 className="font-display font-extrabold text-[clamp(2.1rem,5.5vw,4.6rem)] leading-[0.96] tracking-[-0.035em]">
-              <span className="living-aura living-aura--white">
-                <span className="living-text glow-white-text">Turning bold ideas</span>
-              </span>{' '}
-              <span className="living-aura living-aura--dual">
-                <span className="living-text text-gradient-dual">into reality.</span>
-              </span>
+            <h2 className="font-display font-extrabold text-[clamp(2.1rem,5.5vw,4.6rem)] leading-[0.96] tracking-[-0.035em] flex flex-wrap items-baseline justify-center gap-x-3 sm:gap-x-4">
+              <MagneticPhrase text="Turning bold ideas" tone="white" strength={12} />
+              <MagneticPhrase text="into reality." tone="dual" strength={12} />
             </h2>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

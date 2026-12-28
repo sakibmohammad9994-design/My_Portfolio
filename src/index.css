@@ -84,210 +84,74 @@
 }
 
 /* =====================================================================
-   LIVING LUMINOUS TEXT & RISING FOGGY FLAME AURA (100% GPU transform/opacity)
+   RAZOR-SHARP LUMINOUS TYPOGRAPHY & ZERO-BOUNDARY AMBIENT MIST (120 FPS)
    ===================================================================== */
 
-/* Pure radiant white glowing text — looks like glowing white light */
-.glow-white-text {
+/* Crisp pure radiant white text — ZERO letter blur, razor-sharp edges */
+.crisp-white-text {
   color: #ffffff;
-  text-shadow:
-    0 0 10px rgba(255, 255, 255, 0.72),
-    0 0 26px rgba(255, 255, 255, 0.38),
-    0 0 54px rgba(215, 236, 255, 0.22);
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.22);
 }
 
 .glow-white-soft {
   color: #ffffff;
-  text-shadow:
-    0 0 8px rgba(255, 255, 255, 0.52),
-    0 0 20px rgba(255, 255, 255, 0.22);
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.16);
 }
 
-/* Color-matched luminous gradient text with real drop-shadow bloom */
+/* Razor-sharp vibrant gradients (zero heavy smudging over glyph edges!) */
+.crisp-gradient-ember,
 .text-gradient-ember {
-  background: linear-gradient(110deg, #fff7ed 0%, #fdba74 42%, #ff6a2b 78%, #ff4500 100%);
+  background: linear-gradient(110deg, #fff7ed 0%, #fdba74 44%, #ff6a2b 82%, #ff4500 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter:
-    drop-shadow(0 0 10px rgba(255, 106, 43, 0.68))
-    drop-shadow(0 0 28px rgba(255, 69, 0, 0.36));
+  filter: drop-shadow(0 0 14px rgba(255, 96, 32, 0.26));
 }
 
+.crisp-gradient-sapphire,
 .text-gradient-sapphire {
-  background: linear-gradient(110deg, #ffffff 0%, #bae6fd 42%, #38bdf8 80%, #0ea5e9 100%);
+  background: linear-gradient(110deg, #ffffff 0%, #bae6fd 44%, #38bdf8 84%, #0ea5e9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter:
-    drop-shadow(0 0 10px rgba(56, 189, 248, 0.68))
-    drop-shadow(0 0 28px rgba(14, 165, 233, 0.38));
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.26));
 }
 
+.crisp-gradient-dual,
 .text-gradient-dual {
-  background: linear-gradient(100deg, #7dd3fc 0%, #ffffff 48%, #fb923c 80%, #ff5a1f 100%);
+  background: linear-gradient(100deg, #7dd3fc 0%, #ffffff 48%, #fb923c 82%, #ff5a1f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter:
-    drop-shadow(0 0 10px rgba(255, 255, 255, 0.48))
-    drop-shadow(0 0 24px rgba(255, 90, 31, 0.42));
+  filter: drop-shadow(0 0 14px rgba(255, 110, 48, 0.22));
 }
 
-/* Living GPU Fog / Rising Mist & Flame Keyframes (strictly transform + opacity = 120 FPS!) */
-@keyframes fog-rise-a {
-  0% {
-    transform: translate3d(-4%, 6px, 0) scale(0.96, 0.92);
-    opacity: 0.42;
-  }
-  50% {
-    transform: translate3d(3%, -10px, 0) scale(1.06, 1.14);
-    opacity: 0.82;
-  }
-  100% {
-    transform: translate3d(-4%, 6px, 0) scale(0.96, 0.92);
-    opacity: 0.42;
-  }
+/* Smooth magnetic cursor word physics */
+.magnetic-word-item {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+  will-change: transform;
+  cursor: default;
 }
 
-@keyframes fog-rise-b {
-  0% {
-    transform: translate3d(5%, 8px, 0) scale(1.04, 0.9);
-    opacity: 0.32;
-  }
-  45% {
-    transform: translate3d(-4%, -14px, 0) scale(0.98, 1.22);
+.magnetic-word-item:hover {
+  filter: brightness(1.14) drop-shadow(0 0 18px rgba(255, 255, 255, 0.24));
+}
+
+/* Infinite-smooth breathing animation for boundary-free mist */
+@keyframes mist-breathe {
+  0%, 100% {
     opacity: 0.72;
   }
-  100% {
-    transform: translate3d(5%, 8px, 0) scale(1.04, 0.9);
-    opacity: 0.32;
+  50% {
+    opacity: 1;
   }
 }
 
-@keyframes flame-flicker {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1, 1);
-    opacity: 0.62;
-  }
-  30% {
-    transform: translate3d(-2px, -7px, 0) scale(1.05, 1.16);
-    opacity: 0.92;
-  }
-  65% {
-    transform: translate3d(2px, -4px, 0) scale(0.98, 1.08);
-    opacity: 0.74;
-  }
+.animate-mist-breathe {
+  animation: mist-breathe 5.2s ease-in-out infinite;
 }
 
-/* Reusable inline living foggy aura wrapper */
-.living-aura {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-}
-
-.living-aura > .living-text {
-  position: relative;
-  z-index: 2;
-}
-
-.living-aura::before,
-.living-aura::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: 1;
-  border-radius: 9999px;
-  will-change: transform, opacity;
-}
-
-/* White Foggy Light Plume (looks like white light radiating mist upward) */
-.living-aura--white::before {
-  inset: -42% -14% -18% -14%;
-  background: radial-gradient(
-    ellipse 62% 58% at 50% 58%,
-    rgba(255, 255, 255, 0.36) 0%,
-    rgba(220, 238, 255, 0.16) 44%,
-    transparent 74%
-  );
-  animation: fog-rise-a 4.8s ease-in-out infinite;
-}
-
-.living-aura--white::after {
-  inset: -65% -6% -10% -6%;
-  background: radial-gradient(
-    ellipse 48% 55% at 45% 42%,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(200, 228, 255, 0.1) 48%,
-    transparent 75%
-  );
-  animation: fog-rise-b 6.2s ease-in-out infinite;
-}
-
-/* Fiery Orange Living Flame Fog Plume */
-.living-aura--ember::before {
-  inset: -48% -14% -18% -14%;
-  background: radial-gradient(
-    ellipse 64% 60% at 50% 60%,
-    rgba(255, 102, 34, 0.52) 0%,
-    rgba(251, 146, 60, 0.22) 45%,
-    transparent 75%
-  );
-  animation: flame-flicker 3.6s ease-in-out infinite;
-}
-
-.living-aura--ember::after {
-  inset: -72% -8% -8% -8%;
-  background: radial-gradient(
-    ellipse 52% 56% at 55% 42%,
-    rgba(255, 145, 77, 0.32) 0%,
-    rgba(234, 88, 12, 0.12) 50%,
-    transparent 76%
-  );
-  animation: fog-rise-b 5.1s ease-in-out infinite;
-}
-
-/* Electric Sapphire Blue Living Mist Plume */
-.living-aura--sapphire::before {
-  inset: -46% -14% -18% -14%;
-  background: radial-gradient(
-    ellipse 64% 60% at 50% 58%,
-    rgba(56, 189, 248, 0.46) 0%,
-    rgba(37, 99, 235, 0.2) 46%,
-    transparent 75%
-  );
-  animation: fog-rise-a 4.4s ease-in-out infinite;
-}
-
-.living-aura--sapphire::after {
-  inset: -68% -8% -8% -8%;
-  background: radial-gradient(
-    ellipse 50% 54% at 46% 40%,
-    rgba(125, 211, 252, 0.28) 0%,
-    rgba(56, 189, 248, 0.1) 48%,
-    transparent 76%
-  );
-  animation: fog-rise-b 5.8s ease-in-out infinite;
-}
-
-/* Dual-Tone Sapphire + Fiery Ember Living Fog Plume */
-.living-aura--dual::before {
-  inset: -48% -14% -18% -14%;
-  background:
-    radial-gradient(ellipse 48% 58% at 28% 58%, rgba(56, 189, 248, 0.44) 0%, transparent 72%),
-    radial-gradient(ellipse 52% 58% at 74% 58%, rgba(255, 96, 32, 0.5) 0%, transparent 72%);
-  animation: flame-flicker 4.2s ease-in-out infinite;
-}
-
-.living-aura--dual::after {
-  inset: -70% -8% -8% -8%;
-  background:
-    radial-gradient(ellipse 46% 52% at 50% 42%, rgba(255, 255, 255, 0.24) 0%, transparent 70%);
-  animation: fog-rise-b 5.6s ease-in-out infinite;
-}
-
-/* Living Flame Pill Glow for Active Filter Tabs & Ember CTAs */
+/* Boundary-free glowing ember pill (uses closest-side exponential fade — zero hard edges!) */
 .flame-pill {
   position: relative;
   isolation: isolate;
@@ -296,33 +160,29 @@
 .flame-pill::before {
   content: "";
   position: absolute;
-  inset: -10px -12px -6px -12px;
-  border-radius: 9999px;
+  inset: -24px -32px;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 72% 68% at 50% 60%,
-    rgba(255, 94, 26, 0.62) 0%,
-    rgba(251, 146, 60, 0.28) 46%,
-    transparent 76%
+    closest-side at 50% 52%,
+    rgba(255, 102, 34, 0.42) 0%,
+    rgba(251, 146, 60, 0.16) 42%,
+    rgba(234, 88, 12, 0.04) 72%,
+    rgba(255, 90, 31, 0) 100%
   );
-  will-change: transform, opacity;
-  animation: flame-flicker 3.2s ease-in-out infinite;
+  will-change: opacity;
+  animation: mist-breathe 3.8s ease-in-out infinite;
 }
 
-/* Living Eyebrow Glow */
+/* Crisp Eyebrow Glow */
 .eyebrow-ember {
   color: #fdba74;
-  text-shadow:
-    0 0 8px rgba(255, 106, 43, 0.72),
-    0 0 20px rgba(255, 69, 0, 0.4);
+  text-shadow: 0 0 14px rgba(255, 102, 34, 0.32);
 }
 
 .eyebrow-sapphire {
   color: #7dd3fc;
-  text-shadow:
-    0 0 8px rgba(56, 189, 248, 0.75),
-    0 0 20px rgba(14, 165, 233, 0.42);
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.34);
 }
 
 /* Crisp Tactile Buttons */
@@ -340,28 +200,25 @@
   font-weight: 600;
   font-size: 0.9rem;
   letter-spacing: -0.015em;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 0 22px rgba(255, 90, 31, 0.55),
-    0 10px 28px -8px rgba(255, 90, 31, 0.65);
-  transition: transform 0.22s var(--ease-cinema), box-shadow 0.22s var(--ease-cinema), filter 0.22s;
+  box-shadow: 0 10px 28px -8px rgba(255, 90, 31, 0.55);
+  transition: transform 0.24s var(--ease-cinema), box-shadow 0.24s var(--ease-cinema), filter 0.24s;
 }
 
 .btn-cinema-ember::before {
   content: "";
   position: absolute;
-  inset: -12px -14px -8px -14px;
-  border-radius: 9999px;
+  inset: -26px -34px;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 72% 68% at 50% 58%,
-    rgba(255, 102, 34, 0.58) 0%,
-    rgba(251, 146, 60, 0.22) 48%,
-    transparent 76%
+    closest-side at 50% 52%,
+    rgba(255, 102, 34, 0.42) 0%,
+    rgba(251, 146, 60, 0.15) 44%,
+    rgba(234, 88, 12, 0.03) 74%,
+    rgba(255, 90, 31, 0) 100%
   );
-  will-change: transform, opacity;
-  animation: flame-flicker 3.4s ease-in-out infinite;
+  will-change: opacity;
+  animation: mist-breathe 4.2s ease-in-out infinite;
 }
 
 .btn-cinema-ember:hover {
@@ -438,8 +295,7 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-orbital-slow,
   .animate-orbital-reverse,
-  .living-aura::before,
-  .living-aura::after,
+  .animate-mist-breathe,
   .flame-pill::before,
   .btn-cinema-ember::before {
     animation: none !important;

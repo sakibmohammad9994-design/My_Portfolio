@@ -15,6 +15,7 @@ import {
 import { PROJECTS_DATA } from '../../data/portfolioData';
 import { ProjectItem } from '../../types';
 import { audioEngine } from '../../utils/audioEngine';
+import MagneticPhrase from '../MagneticText';
 
 const cinemaEase = [0.16, 1, 0.3, 1] as const;
 
@@ -243,13 +244,9 @@ const ProjectsSection: React.FC = () => {
           <p className="font-mono text-[11px] tracking-[0.26em] uppercase eyebrow-ember mb-3">
             01 // SELECTED WORK
           </p>
-          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em]">
-            <span className="living-aura living-aura--white">
-              <span className="living-text glow-white-text">Featured</span>
-            </span>{' '}
-            <span className="living-aura living-aura--dual">
-              <span className="living-text text-gradient-dual">Case Studies.</span>
-            </span>
+          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em] flex flex-wrap items-baseline gap-x-3">
+            <MagneticPhrase text="Featured" tone="white" strength={11} />
+            <MagneticPhrase text="Case Studies." tone="dual" strength={11} />
           </h2>
         </div>
         <p className="text-sm text-white/65 max-w-md leading-relaxed">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Briefcase, Award, GraduationCap, Camera, ChevronLeft, ChevronRight } from 'lucide-react';
 import { EXPERIENCE_DATA, EDUCATION_DATA, ACHIEVEMENTS_DATA } from '../../data/portfolioData';
 import { audioEngine } from '../../utils/audioEngine';
+import MagneticPhrase from '../MagneticText';
 
 const cleanOrg = (org: string) => org.replace(/\s*\(Placeholder\)\s*/gi, '').trim();
 
@@ -55,13 +56,9 @@ const LedgerSection: React.FC = () => {
           <p className="font-mono text-[11px] tracking-[0.26em] uppercase eyebrow-ember mb-3">
             03 // CREDENTIALS &amp; IDENTITY
           </p>
-          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em]">
-            <span className="living-aura living-aura--white">
-              <span className="living-text glow-white-text">The Person</span>
-            </span>{' '}
-            <span className="living-aura living-aura--sapphire">
-              <span className="living-text text-gradient-sapphire">&amp; Track Record.</span>
-            </span>
+          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em] flex flex-wrap items-baseline gap-x-3">
+            <MagneticPhrase text="The Person" tone="white" strength={11} />
+            <MagneticPhrase text="& Track Record." tone="sapphire" strength={11} />
           </h2>
         </div>
         <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-white/45 md:text-right">
@@ -144,11 +141,9 @@ const LedgerSection: React.FC = () => {
             <Camera className="w-3.5 h-3.5" />
             <span>BEHIND THE CODE</span>
           </div>
-          <h3 className="font-display font-extrabold text-2xl sm:text-4xl leading-tight tracking-[-0.03em]">
-            <span className="glow-white-soft">Computer science foundations paired with</span>{' '}
-            <span className="living-aura living-aura--ember">
-              <span className="living-text text-gradient-ember">product speed.</span>
-            </span>
+          <h3 className="font-display font-extrabold text-2xl sm:text-4xl leading-tight tracking-[-0.03em] flex flex-wrap items-baseline gap-x-2">
+            <MagneticPhrase text="Computer science foundations paired with" tone="white" strength={8} />
+            <MagneticPhrase text="product speed." tone="ember" strength={9} />
           </h3>
           <p className="text-sm sm:text-base text-white/75 leading-relaxed">
             I&apos;m <strong className="text-white">Abdullah Al Sakib</strong>, a final-semester Computer Science &amp; Engineering undergraduate at International Islamic University Chittagong (IIUC). I combine core systems knowledge in C++, Python, and PostgreSQL with modern React 19, TypeScript, and Google Gemini RAG pipelines to ship practical, reliable software.

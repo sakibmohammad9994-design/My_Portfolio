@@ -92,38 +92,37 @@ const Navbar: React.FC<NavbarProps> = ({
             : 'bg-[#09090d]/65 backdrop-blur-md border border-white/[0.08]'
         }`}
       >
-        {/* Brand with Living Luminous Fog & Ember Spark */}
+        {/* Brand with Boundary-Free Ambient Glow & Crisp Letters */}
         <a
           href="#hero"
           onClick={(e) => handleNav(e, 'hero')}
-          className="flex items-center gap-2.5 group"
+          className="flex items-center gap-2.5 group relative"
         >
           <span className="relative inline-flex items-center justify-center">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-2 rounded-full"
+              className="pointer-events-none absolute -inset-5 -z-10 animate-mist-breathe"
               style={{
                 background:
-                  'radial-gradient(circle at 30% 40%, rgba(56,189,248,0.4), transparent 65%), radial-gradient(circle at 75% 65%, rgba(255,96,32,0.45), transparent 65%)',
-                animation: 'flame-flicker 3.8s ease-in-out infinite',
+                  'radial-gradient(closest-side at 42% 46%, rgba(56,189,248,0.28) 0%, rgba(56,189,248,0.08) 45%, rgba(56,189,248,0) 100%), radial-gradient(closest-side at 62% 58%, rgba(255,96,32,0.3) 0%, rgba(255,96,32,0.08) 45%, rgba(255,96,32,0) 100%)',
               }}
             />
-            <span className="relative z-10 w-8 h-8 rounded-full bg-gradient-to-br from-[#38bdf8]/30 via-[#0d1018]/90 to-[#ff5a1f]/35 border border-white/25 flex items-center justify-center font-display font-extrabold text-sm glow-white-text group-hover:border-[#ff5a1f]/75 transition-colors">
+            <span className="relative z-10 w-8 h-8 rounded-full bg-gradient-to-br from-[#38bdf8]/25 via-[#0d1018]/95 to-[#ff5a1f]/30 border border-white/25 flex items-center justify-center font-display font-extrabold text-sm text-white group-hover:scale-105 group-hover:border-[#ff5a1f]/75 transition-all">
               S
             </span>
           </span>
-          <span className="relative font-display font-bold text-base tracking-[-0.03em]">
-            <span className="glow-white-text">
-              Sakib
+          <span className="font-display font-bold text-base tracking-[-0.03em] text-white inline-flex items-baseline">
+            {'Sakib'.split('').map((c, i) => (
               <span
-                className="text-[#ff6a2b]"
-                style={{
-                  textShadow:
-                    '0 0 8px rgba(255,106,43,0.95), 0 0 20px rgba(255,69,0,0.75)',
-                }}
+                key={i}
+                className="inline-block transition-transform duration-300 group-hover:-translate-y-0.5"
+                style={{ transitionDelay: `${i * 25}ms` }}
               >
-                .
+                {c}
               </span>
+            ))}
+            <span className="text-[#ff6a2b] inline-block transition-transform duration-300 group-hover:scale-125">
+              .
             </span>
           </span>
         </a>
