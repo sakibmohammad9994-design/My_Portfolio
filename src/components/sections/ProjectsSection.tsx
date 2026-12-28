@@ -240,11 +240,16 @@ const ProjectsSection: React.FC = () => {
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-white/[0.08]">
         <div>
-          <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#fb923c] mb-3">
+          <p className="font-mono text-[11px] tracking-[0.26em] uppercase eyebrow-ember mb-3">
             01 // SELECTED WORK
           </p>
-          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em] text-white">
-            Featured <span className="text-gradient-dual">Case Studies.</span>
+          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em]">
+            <span className="living-aura living-aura--white">
+              <span className="living-text glow-white-text">Featured</span>
+            </span>{' '}
+            <span className="living-aura living-aura--dual">
+              <span className="living-text text-gradient-dual">Case Studies.</span>
+            </span>
           </h2>
         </div>
         <p className="text-sm text-white/65 max-w-md leading-relaxed">
@@ -291,7 +296,7 @@ const ProjectsSection: React.FC = () => {
                 <ProjectVisualPlate projectId={project.id} />
               </button>
 
-              <h3 className="font-display font-bold text-2xl text-white tracking-[-0.025em] mb-1.5 group-hover:text-[#fdba74] transition-colors">
+              <h3 className="font-display font-bold text-2xl glow-white-soft tracking-[-0.025em] mb-1.5 group-hover:text-[#fdba74] transition-colors">
                 {project.title}
               </h3>
               <p className="text-xs font-medium text-[#38bdf8] mb-3">{project.tagline}</p>

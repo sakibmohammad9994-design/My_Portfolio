@@ -92,17 +92,30 @@ const Navbar: React.FC<NavbarProps> = ({
             : 'bg-[#09090d]/65 backdrop-blur-md border border-white/[0.08]'
         }`}
       >
-        {/* Brand */}
+        {/* Brand with Living Luminous Fog & Ember Spark */}
         <a
           href="#hero"
           onClick={(e) => handleNav(e, 'hero')}
           className="flex items-center gap-2.5 group"
         >
-          <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#38bdf8]/25 to-[#ff5a1f]/30 border border-white/15 flex items-center justify-center font-display font-extrabold text-sm text-white group-hover:border-[#ff5a1f]/60 transition-colors">
-            S
+          <span className="living-aura living-aura--dual rounded-full">
+            <span className="living-text w-8 h-8 rounded-full bg-gradient-to-br from-[#38bdf8]/30 via-[#0d1018]/90 to-[#ff5a1f]/35 border border-white/25 flex items-center justify-center font-display font-extrabold text-sm glow-white-text group-hover:border-[#ff5a1f]/75 transition-colors shadow-[0_0_18px_rgba(255,90,31,0.3)]">
+              S
+            </span>
           </span>
-          <span className="font-display font-bold text-base tracking-[-0.03em] text-white">
-            Sakib<span className="text-[#ff5a1f]">.</span>
+          <span className="living-aura living-aura--white font-display font-bold text-base tracking-[-0.03em]">
+            <span className="living-text glow-white-text">
+              Sakib
+              <span
+                className="text-[#ff6a2b]"
+                style={{
+                  textShadow:
+                    '0 0 8px rgba(255,106,43,0.95), 0 0 20px rgba(255,69,0,0.75)',
+                }}
+              >
+                .
+              </span>
+            </span>
           </span>
         </a>
 

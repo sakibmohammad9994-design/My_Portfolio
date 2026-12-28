@@ -44,14 +44,19 @@ const ResearchAndSkillsSection: React.FC = () => {
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-white/[0.08]">
         <div>
-          <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#38bdf8] mb-3">
+          <p className="font-mono text-[11px] tracking-[0.26em] uppercase eyebrow-sapphire mb-3">
             02 // APPLIED AI LAB &amp; TECH STACK
           </p>
-          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em] text-white">
-            Intelligence <span className="text-gradient-ember">&amp; Architecture.</span>
+          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em]">
+            <span className="living-aura living-aura--white">
+              <span className="living-text glow-white-text">Intelligence</span>
+            </span>{' '}
+            <span className="living-aura living-aura--ember">
+              <span className="living-text text-gradient-ember">&amp; Architecture.</span>
+            </span>
           </h2>
         </div>
-        <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-white/45 md:text-right">
+        <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-white/55 md:text-right">
           RAG · PGVECTOR · REACT 19 · NODE.JS
         </p>
       </div>
@@ -77,7 +82,7 @@ const ResearchAndSkillsSection: React.FC = () => {
                 <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#fb923c] mb-1.5">
                   {topic.focus}
                 </p>
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-white mb-2.5">
+                <h3 className="font-display font-bold text-xl sm:text-2xl glow-white-soft mb-2.5">
                   {topic.title}
                 </h3>
                 <p className="text-sm text-white/70 leading-relaxed mb-6">
@@ -102,15 +107,17 @@ const ResearchAndSkillsSection: React.FC = () => {
       {/* Filterable Engineering Stack Matrix */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#fb923c] mb-1.5">
+          <p className="font-mono text-[10px] tracking-[0.22em] uppercase eyebrow-ember mb-2">
             TECHNICAL ARSENAL
           </p>
-          <h3 className="font-display font-bold text-2xl sm:text-3xl text-white">
-            Full-Stack &amp; AI Matrix
+          <h3 className="font-display font-extrabold text-2xl sm:text-4xl tracking-[-0.025em]">
+            <span className="living-aura living-aura--white">
+              <span className="living-text glow-white-text">Full-Stack &amp; AI Matrix</span>
+            </span>
           </h3>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter skills by category">
+        <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Filter skills by category">
           {categories.map((cat) => {
             const active = activeCategory === cat;
             return (
@@ -123,10 +130,10 @@ const ResearchAndSkillsSection: React.FC = () => {
                   audioEngine.playClick();
                   setActiveCategory(cat);
                 }}
-                className={`px-3.5 py-2 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase transition-all border active:scale-95 ${
+                className={`px-4 py-2 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase transition-all border active:scale-95 ${
                   active
-                    ? 'bg-gradient-to-r from-[#ff5a1f] to-[#fb923c] text-white border-transparent font-semibold shadow-[0_6px_18px_rgba(255,90,31,0.35)]'
-                    : 'bg-white/[0.05] text-white/70 border-white/12 hover:border-[#38bdf8]/50 hover:text-white'
+                    ? 'flame-pill bg-gradient-to-r from-[#ff6a2b] to-[#fb923c] text-white border-[#fdba74]/50 font-semibold shadow-[0_0_24px_rgba(255,90,31,0.58)]'
+                    : 'bg-white/[0.05] text-white/75 border-white/14 hover:border-[#38bdf8]/60 hover:text-white hover:shadow-[0_0_18px_rgba(56,189,248,0.28)]'
                 }`}
               >
                 {cat === 'All' ? 'All Systems' : cat.split(' ')[0]}

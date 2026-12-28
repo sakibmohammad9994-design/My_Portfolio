@@ -81,11 +81,16 @@ const ContactSection: React.FC = () => {
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-white/[0.08]">
         <div>
-          <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#38bdf8] mb-3">
+          <p className="font-mono text-[11px] tracking-[0.26em] uppercase eyebrow-sapphire mb-3">
             04 // DIRECT DISPATCH
           </p>
-          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em] text-white">
-            Let&apos;s build something <span className="text-gradient-ember">extraordinary.</span>
+          <h2 className="font-display font-extrabold text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.035em]">
+            <span className="living-aura living-aura--white">
+              <span className="living-text glow-white-text">Let&apos;s build something</span>
+            </span>{' '}
+            <span className="living-aura living-aura--ember">
+              <span className="living-text text-gradient-ember">extraordinary.</span>
+            </span>
           </h2>
         </div>
         <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.05] border border-white/12 text-xs font-mono text-white/70 w-fit whitespace-nowrap flex-shrink-0">

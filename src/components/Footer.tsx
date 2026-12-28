@@ -4,8 +4,6 @@ import { audioEngine } from '../utils/audioEngine';
 import { scrollToTop } from '../utils/scroll';
 
 const Footer: React.FC = () => {
-  const letters = 'SAKIB.'.split('');
-
   const handleTop = () => {
     audioEngine.playClick();
     scrollToTop();
@@ -25,20 +23,35 @@ const Footer: React.FC = () => {
           <span>OPEN FOR 2026 FULL-STACK &amp; APPLIED AI ROLES</span>
         </div>
 
-        {/* Monumental Dual-Tone Wordmark */}
+        {/* Monumental Living Radiant White + Fiery Ember Sign-Off Wordmark */}
         <div className="flex items-baseline justify-center mb-14 select-none">
-          {letters.map((char, idx) => (
-            <span
-              key={idx}
-              className={`inline-block font-display font-black text-[clamp(4.6rem,18vw,14rem)] leading-[0.88] tracking-[-0.045em] pb-2 transition-transform duration-300 hover:-translate-y-2 ${
-                char === '.'
-                  ? 'text-[#ff5a1f]'
-                  : 'text-transparent bg-clip-text bg-gradient-to-b from-white via-white/85 to-white/35'
-              }`}
-            >
-              {char}
+          <span className="living-aura living-aura--white flex items-baseline">
+            <span className="living-text flex items-baseline">
+              {'SAKIB'.split('').map((char, idx) => (
+                <span
+                  key={idx}
+                  className="inline-block font-display font-black text-[clamp(4.6rem,18vw,14rem)] leading-[0.88] tracking-[-0.045em] pb-2 text-white transition-transform duration-300 hover:-translate-y-2"
+                  style={{
+                    textShadow:
+                      '0 0 18px rgba(255,255,255,0.72), 0 0 44px rgba(220,238,255,0.4), 0 -10px 70px rgba(255,255,255,0.26)',
+                  }}
+                >
+                  {char}
+                </span>
+              ))}
             </span>
-          ))}
+          </span>
+          <span className="living-aura living-aura--ember inline-block">
+            <span
+              className="living-text inline-block font-display font-black text-[clamp(4.6rem,18vw,14rem)] leading-[0.88] tracking-[-0.045em] pb-2 text-[#ff6a2b] transition-transform duration-300 hover:-translate-y-2"
+              style={{
+                textShadow:
+                  '0 0 18px rgba(255,106,43,0.95), 0 0 46px rgba(255,69,0,0.72), 0 -12px 72px rgba(251,146,60,0.55)',
+              }}
+            >
+              .
+            </span>
+          </span>
         </div>
 
         <div className="w-full pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-5 text-[11px] font-mono tracking-[0.14em] uppercase text-white/55">
