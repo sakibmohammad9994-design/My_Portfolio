@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   DatabaseZap,
   Sparkles,
@@ -13,8 +12,6 @@ import {
 } from 'lucide-react';
 import { RESEARCH_TOPICS, SKILLS_DATA } from '../../data/portfolioData';
 import { audioEngine } from '../../utils/audioEngine';
-
-const cinemaEase = [0.16, 1, 0.3, 1] as const;
 
 const researchIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   DatabaseZap,
@@ -43,7 +40,7 @@ const ResearchAndSkillsSection: React.FC = () => {
   return (
     <section
       id="research"
-      className="w-full py-28 sm:py-36 px-5 md:px-10 max-w-[1380px] mx-auto border-t border-white/[0.07] relative z-10"
+      className="w-full py-24 sm:py-32 px-5 md:px-10 max-w-[1380px] mx-auto border-t border-white/[0.07] relative z-10"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 mb-14 border-b border-white/[0.08]">
         <div>
@@ -59,26 +56,21 @@ const ResearchAndSkillsSection: React.FC = () => {
         </p>
       </div>
 
-      {/* 4 Research Pillar Glass Cards */}
+      {/* 4 Research Pillar Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-20">
         {RESEARCH_TOPICS.map((topic, idx) => {
           const Icon = researchIconMap[topic.icon] || Sparkles;
           return (
-            <motion.div
+            <div
               key={topic.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.65, delay: idx * 0.06, ease: cinemaEase }}
-              className="scrolly-glass rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden group"
+              className="scrolly-glass rounded-3xl p-7 flex flex-col justify-between group"
             >
-              <div className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-[#38bdf8]/10 group-hover:bg-[#ff5a1f]/15 blur-[55px] transition-colors pointer-events-none" />
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <div className="w-10 h-10 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#38bdf8] group-hover:text-[#fb923c] group-hover:border-[#ff5a1f]/40 transition-colors">
+                  <div className="w-10 h-10 rounded-2xl bg-white/[0.06] border border-white/12 flex items-center justify-center text-[#38bdf8] group-hover:text-[#fb923c] group-hover:border-[#ff5a1f]/45 transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
+                  <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/45">
                     LAB 0{idx + 1}
                   </span>
                 </div>
@@ -88,21 +80,21 @@ const ResearchAndSkillsSection: React.FC = () => {
                 <h3 className="font-display font-bold text-xl sm:text-2xl text-white mb-2.5">
                   {topic.title}
                 </h3>
-                <p className="text-sm text-white/65 leading-relaxed mb-6">
+                <p className="text-sm text-white/70 leading-relaxed mb-6">
                   {topic.description}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.07]">
+              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.08]">
                 {topic.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] font-mono text-[10px] text-white/70"
+                    className="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/[0.09] font-mono text-[10px] text-white/75"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>
@@ -118,21 +110,23 @@ const ResearchAndSkillsSection: React.FC = () => {
           </h3>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter skills by category">
           {categories.map((cat) => {
             const active = activeCategory === cat;
             return (
               <button
                 key={cat}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => {
                   audioEngine.playClick();
                   setActiveCategory(cat);
                 }}
-                className={`px-3.5 py-2 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase transition-all border ${
+                className={`px-3.5 py-2 rounded-full font-mono text-[10px] tracking-[0.14em] uppercase transition-all border active:scale-95 ${
                   active
-                    ? 'bg-gradient-to-r from-[#ff5a1f] to-[#fb923c] text-white border-transparent font-semibold shadow-[0_6px_22px_rgba(255,90,31,0.35)]'
-                    : 'bg-white/[0.04] text-white/65 border-white/10 hover:border-[#38bdf8]/45 hover:text-white'
+                    ? 'bg-gradient-to-r from-[#ff5a1f] to-[#fb923c] text-white border-transparent font-semibold shadow-[0_6px_18px_rgba(255,90,31,0.35)]'
+                    : 'bg-white/[0.05] text-white/70 border-white/12 hover:border-[#38bdf8]/50 hover:text-white'
                 }`}
               >
                 {cat === 'All' ? 'All Systems' : cat.split(' ')[0]}
@@ -143,29 +137,24 @@ const ResearchAndSkillsSection: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {visibleCategories.map((cat, idx) => {
+        {visibleCategories.map((cat) => {
           const Icon = skillIconMap[cat.icon] || Code2;
           return (
-            <motion.div
+            <div
               key={cat.category}
-              layout
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.6, delay: idx * 0.05, ease: cinemaEase }}
               className="scrolly-glass rounded-3xl p-6 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.08]">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#38bdf8]">
+                    <span className="w-8 h-8 rounded-xl bg-white/[0.06] border border-white/12 flex items-center justify-center text-[#38bdf8]">
                       <Icon className="w-4 h-4" />
                     </span>
                     <h4 className="font-display font-semibold text-sm text-white">
                       {cat.category}
                     </h4>
                   </div>
-                  <span className="font-mono text-[10px] text-white/40">
+                  <span className="font-mono text-[10px] text-white/45">
                     {cat.skills.length} TOOLS
                   </span>
                 </div>
@@ -177,25 +166,25 @@ const ResearchAndSkillsSection: React.FC = () => {
                         <span className="font-medium text-sm text-white flex items-center gap-2">
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
-                              skill.highlight ? 'bg-[#ff5a1f]' : 'bg-white/30'
+                              skill.highlight ? 'bg-[#ff5a1f]' : 'bg-white/35'
                             }`}
                           />
                           {skill.name}
                         </span>
                         {skill.highlight && (
-                          <span className="font-mono text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 rounded bg-[#38bdf8]/12 border border-[#38bdf8]/30 text-[#bae6fd]">
+                          <span className="font-mono text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 rounded bg-[#38bdf8]/15 border border-[#38bdf8]/35 text-[#bae6fd]">
                             Core
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-white/55 leading-relaxed pl-3.5">
+                      <p className="text-xs text-white/60 leading-relaxed pl-3.5">
                         {skill.description}
                       </p>
                     </div>
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>

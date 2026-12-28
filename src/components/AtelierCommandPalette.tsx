@@ -1,8 +1,9 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, ArrowUpRight, Copy, Check, Sparkles, Volume2, VolumeX, Compass, Terminal, X } from 'lucide-react';
+import { Search, ArrowUpRight, Copy, Check, Sparkles, Volume2, VolumeX, Compass, Terminal, X, MessageCircle } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS_DATA } from '../data/portfolioData';
 import { audioEngine } from '../utils/audioEngine';
+import { scrollToId } from '../utils/scroll';
 
 interface AtelierCommandPaletteProps {
   open: boolean;
@@ -46,8 +47,7 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
   const jumpTo = (id: string) => {
     audioEngine.playClick();
     onClose();
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    scrollToId(id);
   };
 
   const copyText = async (key: string, value: string) => {
@@ -109,7 +109,7 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
     {
       id: 'nav-ledger',
       group: 'Navigation',
-      label: '03 // Experience & Academic Credentials',
+      label: '03 // Real Photos, Experience & Credentials',
       hint: 'IIUC CSE',
       icon: <Compass className="w-4 h-4 text-[#ff5a1f]" />,
       action: () => jumpTo('ledger'),
@@ -117,7 +117,7 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
     {
       id: 'nav-contact',
       group: 'Navigation',
-      label: '04 // Direct Dispatch & Contact',
+      label: '04 // Direct Dispatch & WhatsApp',
       hint: 'Connect',
       icon: <Compass className="w-4 h-4 text-[#38bdf8]" />,
       action: () => jumpTo('contact'),
@@ -135,20 +135,24 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
       },
     })),
     {
+      id: 'whatsapp',
+      group: 'Direct Actions',
+      label: `Message on WhatsApp (+88 ${PERSONAL_INFO.phone})`,
+      hint: 'WhatsApp ↗',
+      icon: <MessageCircle className="w-4 h-4 text-[#38bdf8]" />,
+      action: () => {
+        audioEngine.playClick();
+        window.open(`https://wa.me/88${PERSONAL_INFO.phone}`, '_blank', 'noopener,noreferrer');
+        onClose();
+      },
+    },
+    {
       id: 'copy-email',
       group: 'Direct Actions',
       label: copiedKey === 'email' ? 'Copied deltaframex@gmail.com!' : `Copy Email (${PERSONAL_INFO.emailPrimary})`,
       hint: 'Clipboard',
       icon: copiedKey === 'email' ? <Check className="w-4 h-4 text-[#38bdf8]" /> : <Copy className="w-4 h-4 text-white/60" />,
       action: () => copyText('email', PERSONAL_INFO.emailPrimary),
-    },
-    {
-      id: 'copy-phone',
-      group: 'Direct Actions',
-      label: copiedKey === 'phone' ? 'Copied Phone Number!' : `Copy Phone (${PERSONAL_INFO.phone})`,
-      hint: 'WhatsApp',
-      icon: copiedKey === 'phone' ? <Check className="w-4 h-4 text-[#38bdf8]" /> : <Copy className="w-4 h-4 text-white/60" />,
-      action: () => copyText('phone', PERSONAL_INFO.phone),
     },
   ], [audioEnabled, copiedKey, onClose, onOpenAI, onToggleAudio]);
 
@@ -170,20 +174,20 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-[9600] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4"
+          className="fixed inset-0 z-[9600] bg-black/78 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4"
         >
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label="Quick Command Palette"
-            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            initial={{ opacity: 0, y: 14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.97 }}
-            transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, y: 10, scale: 0.97 }}
+            transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-3xl bg-[#0c0e16]/95 border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden"
+            className="w-full max-w-xl rounded-3xl bg-[#0c0e16] border border-white/15 shadow-[0_28px_80px_rgba(0,0,0,0.9)] overflow-hidden"
           >
             <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10">
               <Search className="w-4 h-4 text-[#38bdf8]" />
@@ -199,7 +203,7 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="p-1.5 rounded-full text-white/60 hover:text-white hover:bg-white/10"
+                className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10 active:scale-95"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -216,22 +220,22 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
                     key={item.id}
                     type="button"
                     onClick={item.action}
-                    className="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-left hover:bg-white/[0.06] border border-transparent hover:border-[#ff5a1f]/30 transition-all group"
+                    className="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-left hover:bg-white/[0.07] border border-transparent hover:border-[#ff5a1f]/35 transition-colors group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center flex-shrink-0">
+                      <span className="w-8 h-8 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center flex-shrink-0">
                         {item.icon}
                       </span>
                       <div className="min-w-0">
                         <div className="text-sm text-white group-hover:text-[#fdba74] truncate">
                           {item.label}
                         </div>
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-white/40">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-white/45">
                           {item.group}
                         </div>
                       </div>
                     </div>
-                    <span className="font-mono text-[10px] text-white/55 ml-3 flex-shrink-0">
+                    <span className="font-mono text-[10px] text-white/60 ml-3 flex-shrink-0">
                       {item.hint}
                     </span>
                   </button>
@@ -239,7 +243,7 @@ const AtelierCommandPalette: React.FC<AtelierCommandPaletteProps> = ({
               )}
             </div>
 
-            <div className="px-5 py-3 border-t border-white/10 bg-[#08090e] flex items-center justify-between text-[10px] font-mono text-white/40">
+            <div className="px-5 py-3 border-t border-white/10 bg-[#08090e] flex items-center justify-between text-[10px] font-mono text-white/45">
               <span>SAKIB // QUICK COMMAND</span>
               <span>ESC TO CLOSE</span>
             </div>
