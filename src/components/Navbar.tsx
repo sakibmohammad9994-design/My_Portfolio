@@ -98,13 +98,22 @@ const Navbar: React.FC<NavbarProps> = ({
           onClick={(e) => handleNav(e, 'hero')}
           className="flex items-center gap-2.5 group"
         >
-          <span className="living-aura living-aura--dual rounded-full">
-            <span className="living-text w-8 h-8 rounded-full bg-gradient-to-br from-[#38bdf8]/30 via-[#0d1018]/90 to-[#ff5a1f]/35 border border-white/25 flex items-center justify-center font-display font-extrabold text-sm glow-white-text group-hover:border-[#ff5a1f]/75 transition-colors shadow-[0_0_18px_rgba(255,90,31,0.3)]">
+          <span className="relative inline-flex items-center justify-center">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-2 rounded-full"
+              style={{
+                background:
+                  'radial-gradient(circle at 30% 40%, rgba(56,189,248,0.4), transparent 65%), radial-gradient(circle at 75% 65%, rgba(255,96,32,0.45), transparent 65%)',
+                animation: 'flame-flicker 3.8s ease-in-out infinite',
+              }}
+            />
+            <span className="relative z-10 w-8 h-8 rounded-full bg-gradient-to-br from-[#38bdf8]/30 via-[#0d1018]/90 to-[#ff5a1f]/35 border border-white/25 flex items-center justify-center font-display font-extrabold text-sm glow-white-text group-hover:border-[#ff5a1f]/75 transition-colors">
               S
             </span>
           </span>
-          <span className="living-aura living-aura--white font-display font-bold text-base tracking-[-0.03em]">
-            <span className="living-text glow-white-text">
+          <span className="relative font-display font-bold text-base tracking-[-0.03em]">
+            <span className="glow-white-text">
               Sakib
               <span
                 className="text-[#ff6a2b]"

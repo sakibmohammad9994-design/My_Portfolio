@@ -41,9 +41,18 @@ const Footer: React.FC = () => {
               ))}
             </span>
           </span>
-          <span className="living-aura living-aura--ember inline-block">
+          <span className="relative inline-block">
             <span
-              className="living-text inline-block font-display font-black text-[clamp(4.6rem,18vw,14rem)] leading-[0.88] tracking-[-0.045em] pb-2 text-[#ff6a2b] transition-transform duration-300 hover:-translate-y-2"
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 bottom-[14%] -translate-x-1/2 w-28 sm:w-44 h-28 sm:h-44 rounded-full will-change-[transform,opacity]"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 58%, rgba(255,102,34,0.62) 0%, rgba(251,146,60,0.24) 44%, transparent 72%)',
+                animation: 'flame-flicker 3.4s ease-in-out infinite',
+              }}
+            />
+            <span
+              className="relative z-10 inline-block font-display font-black text-[clamp(4.6rem,18vw,14rem)] leading-[0.88] tracking-[-0.045em] pb-2 text-[#ff6a2b] transition-transform duration-300 hover:-translate-y-2"
               style={{
                 textShadow:
                   '0 0 18px rgba(255,106,43,0.95), 0 0 46px rgba(255,69,0,0.72), 0 -12px 72px rgba(251,146,60,0.55)',
